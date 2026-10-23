@@ -5,7 +5,7 @@ import { Mail, Linkedin, Github, FileText, MessageCircle, ArrowRight } from 'luc
 // CONFIG — update these two values before deploying
 // ────────────────────────────────────────────────────────────
 const RESUME_URL = '/Jeevesh%20Singale%20Resume%20AI%20Engineer.pdf';  // Updated resume
-const RESUME_LAST_UPDATED = 'Jul 2026';
+const RESUME_LAST_UPDATED = 'Oct 2026';
 // ────────────────────────────────────────────────────────────
 
 const PRIMARY_CTAS = [
@@ -125,13 +125,13 @@ export default function ContactSection() {
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse led-indicator" />
             <p className="font-terminal text-xs text-on-surface-variant">
-              Based in London, UK · open to on-site, hybrid, and remote UK roles
+              Nottingham, UK · Open to Relocate / London / Remote UK
             </p>
           </div>
         </div>
 
         <p className="font-terminal text-[10px] text-outline mt-6 reveal-up" style={{ transitionDelay: '0.8s' }}>
-          Right to work: UK Graduate visa (PSW) · Seeking Sponsorship
+          Right to work: UK Graduate visa (PSW) · Seeking Sponsorship · Open to Relocate
         </p>
       </div>
     </section>

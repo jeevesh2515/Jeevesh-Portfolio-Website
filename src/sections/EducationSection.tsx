@@ -7,25 +7,25 @@ const CONSOLE_LINES = [
   { text: '[2023-09-01 → 2024-09-01]', color: 'text-on-surface-variant' },
   { text: '> MSc Information Systems & Operations Management', color: 'text-secondary-container' },
   { text: '  University of Nottingham, UK', color: 'text-on-surface-variant' },
-  { text: '  Modules: Data Management · Business Intelligence & Analytics', color: 'text-on-surface-variant' },
-  { text: '           Management Science · Information Systems Design', color: 'text-on-surface-variant' },
+  { text: '  Dissertation: Benchmarked Random Forest, XGBoost & LSTM on 1M+ telecom records (96% accuracy)', color: 'text-primary-fixed-dim' },
+  { text: '  Modules: Data Management · Business Intelligence & Analytics · Management Science', color: 'text-on-surface-variant' },
   { text: '', color: 'text-on-surface-variant' },
   { text: '[2019-08-01 → 2023-06-01]', color: 'text-on-surface-variant' },
   { text: '> BEng Information Technology', color: 'text-secondary-container' },
   { text: '  Mumbai University, India', color: 'text-on-surface-variant' },
   { text: '  GPA: 9.2 / 10', color: 'text-primary' },
-  { text: '  Capstone: Share Market Prediction using Machine Learning', color: 'text-primary-fixed-dim' },
+  { text: '  Publication: Singale, J. et al. (2022), "M-Health: Healthcare on Mobile Devices", IC-ICN 2022', color: 'text-primary-fixed-dim' },
 ];
 
 const CERTIFICATIONS = [
+  { name: 'Associate AI Engineer for Developers — DataCamp', year: '2026', status: 'complete' as const },
   { name: 'RAG & Advanced Retrieval — DeepLearning.AI', year: '2026', status: 'complete' as const },
+  { name: 'Containerization & Virtualization with Docker & Kubernetes — DataCamp', year: '2026', status: 'complete' as const },
   { name: 'Databricks Generative AI Fundamentals', year: '2025', status: 'complete' as const },
   { name: 'Working with OpenAI API — DataCamp', year: '2025', status: 'complete' as const },
   { name: 'Microsoft Power BI — Copilot & Dashboarding', year: '2025', status: 'complete' as const },
   { name: 'Google Data Foundations', year: '2024', status: 'complete' as const },
   { name: 'Python Specialization — University of Michigan', year: '2023', status: 'complete' as const },
-  { name: 'Azure Fundamentals AZ-900', status: 'in-progress' as const },
-  { name: 'Anthropic MCP & Advanced Topics', status: 'in-progress' as const },
 ];
 
 function JARVISTerminal() {

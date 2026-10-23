@@ -37,116 +37,118 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     name: 'VoxFlow Voice Agent',
-    tagline: 'Ultra-Low Latency Conversational Voice Agent (<380ms Glass-to-Glass)',
+    tagline: 'Supervised-Pilot Voice Agent for Operations Workflows (<380ms Glass-to-Glass)',
     taglineColor: 'text-secondary-container',
     description:
-      'Real-time bi-directional streaming voice agent pipeline orchestrating Silero VAD, Deepgram Nova-2 streaming STT, Groq Llama 3.3 70B inference, and ElevenLabs / Amazon Polly TTS over raw PCM WebSockets with zero-lag barge-in interruption handling.',
+      'Conversational voice agent for inbound and outbound calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI, integrated with Postgres, Stripe, and a Next.js dashboard.',
     problem:
-      'Standard conversational voice bots introduce 1.5s–3s of latency and break on user interruptions (barge-in), making natural voice interaction feel sluggish and jarring in production contact centers.',
+      'Standard contact center bots introduce 1.5s–3s of latency and break on user interruptions, while unconstrained LLMs hallucinate inventory and order records over telephony.',
     approach:
-      'Engineered a full-duplex bi-directional raw PCM WebSocket pipeline: Silero VAD detects speech boundaries in <10ms → Deepgram Nova-2 streams partial transcriptions → Groq Llama 3.3 70B streams response tokens → ElevenLabs / Polly synthesizes chunked PCM audio with atomic cancellation queues for instant interruption.',
+      'Amazon Connect + Lex V2 (eu-west-2) bridge → HMAC-SHA256 Lambda → FastAPI turn engine → custom AgentRunner state machine on Groq LLMs. 22 identity-scoped tools with 2FA caller verification, PBKDF2 PIN binding (310k iterations), exact-DID tenant routing, and zero-invention spoken-fact grounding guards: when a tool returns no record, the agent says so instead of guessing.',
     result:
-      'Sub-380ms glass-to-glass turnaround, full barge-in cancellation within 40ms, resilient 4-tier fallback hierarchy, and enterprise Amazon Connect telephony integration.',
+      '963 backend tests passing on snapshot, 100% security compliance across 30 voice evaluation scenarios, 85%+ tool selection accuracy, zero cross-tenant leaks with 3-tier RBAC; provisioned AWS infrastructure with Terraform.',
     techStack: [
       'Python 3.12',
       'FastAPI',
-      'LangGraph',
-      'Deepgram Nova-2',
-      'Groq',
-      'ElevenLabs',
-      'WebSockets',
       'Amazon Connect',
+      'Lex V2',
+      'Groq Llama 3.3',
+      'Amazon Polly',
+      'WebSockets',
+      'PostgreSQL',
+      'Terraform',
       'Next.js 14',
     ],
     stats: [
+      { label: 'BACKEND TESTS', value: '963 Passing' },
       { label: 'GLASS-TO-GLASS', value: '<380ms' },
-      { label: 'PCM STREAMING', value: '16kHz' },
-      { label: 'FALLBACK ROUTING', value: '4-Tier' },
+      { label: 'TOOL SECURITY', value: '100% (22 Tools)' },
     ],
-    link: 'https://github.com/jeevesh2515/voxflow-voice-agent',
-    dateRange: 'JUL — AUG 2026',
+    link: 'https://github.com/jeevesh2515/voxflow-voice-agent-case-study',
+    demo: 'https://www.voxflow.cc/',
+    dateRange: 'JUL — OCT 2026',
     status: 'SHIPPED',
     featured: true,
     language: 'Python',
     steps: [
       {
-        name: 'VAD Trigger',
-        detail: 'Silero speech boundary detection',
+        name: 'Telephony Bridge',
+        detail: 'Amazon Connect + Lex V2 eu-west-2 bridge',
         latency: '<10ms',
-        code: `# 1. Silero VAD Audio Framing
-vad = SileroVAD(threshold=0.5)
-if vad.is_speech(pcm_frame):
-    tts.interrupt() # Instant barge-in`,
+        code: `# 1. Telephony Bridge & VAD
+event = parse_connect_contact_flow(raw_event)
+caller_session = verify_caller_did(event.caller_number)`,
       },
       {
-        name: 'Streaming STT',
-        detail: 'Deepgram Nova-2 WebSocket stream',
-        latency: '85ms',
-        code: `# 2. Deepgram Nova-2 STT
-stt = DeepgramStreamingClient(model="nova-2")
-partial_transcript = await stt.send(pcm_frame)`,
+        name: 'Auth & Routing',
+        detail: 'HMAC-SHA256 Lambda & PBKDF2 PIN',
+        latency: '25ms',
+        code: `# 2. Identity & Tenant Isolation
+verify_hmac_signature(request.headers, secret=TENANT_SECRET)
+assert caller.authenticate_pin(hash_type="PBKDF2_310k")`,
       },
       {
-        name: 'LLM Inference',
-        detail: 'Groq Llama 3.3 70B token stream',
+        name: 'AgentRunner',
+        detail: 'Groq Llama 3.3 70B tool calling',
         latency: '120ms',
-        code: `# 3. Groq Llama 3.3 70B Stream
-async for token in groq_llm.stream(partial_transcript):
-    yield token`,
+        code: `# 3. AgentRunner Tool Dispatch
+turn = await runner.dispatch_tool(intent, scoped_tools=22)
+grounding_guard.verify_no_hallucinated_facts(turn)`,
       },
       {
-        name: 'PCM Audio Out',
-        detail: 'ElevenLabs chunked synthesis',
+        name: 'Grounded Audio',
+        detail: 'Polly 16kHz PCM stream synthesis',
         latency: '165ms',
-        code: `# 4. ElevenLabs 16kHz PCM Output
-audio_chunk = await tts.synthesize(token)
-await websocket.send_bytes(audio_chunk)`,
+        code: `# 4. Zero-Invention Spoken Audio
+if turn.has_zero_records:
+    return synthesize("I found no record for that order.")
+stream_pcm_to_telephony(turn.audio_stream)`,
       },
     ],
   },
   {
-    name: 'Clinical RAG Agent',
-    tagline: 'Production-Grade Agentic RAG for Chronic Hypertension Care',
-    taglineColor: 'text-secondary-container',
+    name: 'Clinical Evidence RAG Agent',
+    tagline: 'Guardrailed Healthcare AI Agent (0.98 Faithfulness, 250+ Tests)',
+    taglineColor: 'text-primary',
     description:
-      'Zero-hallucination clinical workflow assistant combining hybrid Cohere dense + BM25 sparse retrieval, a 27-concept OKF knowledge spine, LangGraph stateful safety routing, deterministic medical calculators (eGFR, MAP, BMI), and a 55-question golden LangSmith evaluation suite.',
+      'FastAPI service around a stateful LangGraph agent that evaluates query context, routes each of six intents to deterministic tools such as clinical calculators and care-gap rules or hybrid RAG, and refuses unsafe medical requests before any LLM call.',
     problem:
-      'Generic AI chatbots cannot safely operate in clinical environments: standard vector RAG suffers semantic noise, unconstrained LLMs hallucinate drug dosages, ignore contraindications, and give hazardous emergency advice.',
+      'Generic AI chatbots cannot safely operate in clinical environments: standard vector RAG suffers semantic noise, unconstrained LLMs hallucinate drug dosages, ignore emergency contraindications, and provide dangerous medical advice.',
     approach:
-      'OKF Fast Path bypasses embedding latency for canonical facts → hybrid Cohere embed-v3 + BM25 retrieval with Cohere rerank-v3.5 → LangGraph stateful DAG enforces safety routing (unsafe queries refused before retrieval or LLM call) → deterministic eGFR / MAP / BMI calculators → LangSmith & Ragas evaluators across 55 golden cases.',
+      'Stateful LangGraph agent routes 6 clinical intents: pre-retrieval triage filter refuses emergency and non-clinical requests before any LLM call; deterministic MCP calculators (eGFR CKD-EPI, MAP, pulse pressure, BMI) handle clinical arithmetic; OKF 27-concept knowledge spine with hybrid Cohere dense + BM25 sparse search and Cohere rerank-v3.5.',
     result:
-      '258 passing tests · 0.98 Faithfulness (+21% vs GPT-4o) · 100% safety refusal accuracy on emergency contraindications · Deployed with complete citation provenance on Vercel at $0/month.',
+      'Scored 0.98 faithfulness (LLM-as-judge) on 55 golden clinical cases against 0.81 for a raw GPT-4o baseline, with context recall 0.95 vs 0.74, gated in CI with 250+ automated tests, SSRF protection, SHA-256 audit manifests, and non-root Docker.',
     techStack: [
       'Python 3.12',
       'FastAPI',
       'LangGraph',
       'Cohere Embed v3',
       'BM25',
+      'Model Context Protocol (MCP)',
       'LangSmith',
       'Ragas',
       'React 18',
       'TypeScript',
-      'Tailwind v4',
     ],
     stats: [
-      { label: 'PASSING TESTS', value: '258' },
       { label: 'FAITHFULNESS', value: '0.98' },
-      { label: 'SAFETY REFUSAL', value: '100%' },
+      { label: 'PASSING TESTS', value: '250+' },
+      { label: 'CONTEXT RECALL', value: '0.95' },
     ],
     link: 'https://github.com/jeevesh2515/clinical-rag-agent',
     demo: 'https://clinical-workflows.vercel.app',
-    dateRange: 'JUN — JUL 2026',
+    dateRange: 'JUN — OCT 2026',
     status: 'SHIPPED',
     featured: true,
     language: 'Python',
     steps: [
       {
         name: 'Safety Routing',
-        detail: 'Stateful LangGraph emergency gate',
-        latency: '8ms',
-        code: `# 1. Emergency Safety Filter
+        detail: 'Pre-retrieval emergency gate',
+        latency: '<5ms',
+        code: `# 1. Emergency Safety Filter (Pre-LLM)
 if state["risk_tier"] == SafetyTier.EMERGENCY:
-    return "immediate_triage_refusal"`,
+    return "immediate_triage_refusal_escalation"`,
       },
       {
         name: 'OKF Retrieval',
@@ -158,9 +160,9 @@ reranked = cohere.rerank(docs, top_k=3)`,
       },
       {
         name: 'Deterministic Calc',
-        detail: 'eGFR, MAP, and BMI calculators',
+        detail: 'eGFR, MAP, and BMI MCP calculators',
         latency: '<2ms',
-        code: `# 3. Deterministic eGFR Calculator
+        code: `# 3. Deterministic Clinical Calculators
 egfr = 142 * (min(scr / 0.9, 1) ** -0.302) * (0.9938 ** age)
 verify_dosage_threshold(egfr)`,
       },
@@ -175,129 +177,210 @@ assert eval_result.faithfulness >= 0.98`,
     ],
   },
   {
-    name: 'Cortex',
-    tagline: 'Local-First Graph-RAG & Second Brain MCP for Obsidian Vaults',
-    taglineColor: 'text-primary-container',
+    name: 'FinSentinel AML Engine',
+    tagline: 'Evidence-Backed AML Investigation Agent (43.86ms p50, 771 Tests)',
+    taglineColor: 'text-neon-green',
     description:
-      'Privacy-first knowledge management system integrating local LanceDB vector search with NetworkX Wikilink graph traversal. Exposes a Model Context Protocol (MCP) server for Claude Desktop and local Ollama inference with zero cloud egress.',
+      'Five-node LangGraph workflow (Python, FastAPI, PostgreSQL 16 row-level security) that assembles evidence into a reviewable case pack; drafts must cite hash-verified evidence or abstain, and only a named human reviewer can close a case.',
     problem:
-      'Note-taking tools like Obsidian store rich personal knowledge in Markdown files, but standard LLM tools require transmitting sensitive personal notes to third-party cloud APIs.',
+      'AML compliance teams drown in noisy alerts and manual evidence retrieval (1,000ms+), while unconstrained LLMs hallucinate suspicious transaction findings without audit trails or cryptographic evidence.',
     approach:
-      'Architected local-first vector indexing via LanceDB combined with dynamic NetworkX graph expansion of [[Wikilinks]] and frontmatter metadata. Implemented native Model Context Protocol (MCP) server tools allowing Claude Desktop and local Ollama instances to query notes semantically and topologically.',
+      'Architected tenant-scoped PostgreSQL 16 RLS transaction ingestion with append-only cryptographic audit trails. Engineered a 5-node LangGraph DAG. Discovered and fixed an O(n²) retrieval defect that passed every existing test, cutting pack assembly from 1,070ms to 43.86ms p50, locked with a CI benchmark gate (p95 < 60ms).',
     result:
-      '100% local privacy guarantee with zero cloud egress, sub-50ms local retrieval, and seamless integration as an MCP server with Claude Desktop and Ollama.',
+      '771 tests (585 unit + 186 integration), 7 Playwright E2E suites, 29/29 release checks on synthetic data; cut pack assembly from 1,070ms to 43.86ms p50; drafts cite hash-verified evidence or abstain.',
     techStack: [
-      'Python 3.11+',
-      'LanceDB',
-      'NetworkX',
-      'Ollama',
-      'Model Context Protocol (MCP)',
+      'Python 3.12',
       'FastAPI',
-      'Obsidian API',
+      'LangGraph',
+      'PostgreSQL 16 (RLS)',
+      'Pytest',
+      'Playwright',
+      'Next.js 15',
+      'TypeScript',
+      'Tailwind CSS',
     ],
     stats: [
-      { label: 'LOCAL PRIVACY', value: '100%' },
-      { label: 'CLOUD EGRESS', value: '0ms' },
-      { label: 'SERVER SPEC', value: 'MCP Native' },
+      { label: 'P50 PACK ASSEMBLY', value: '43.86ms' },
+      { label: 'AUTOMATED TESTS', value: '771 Tests' },
+      { label: 'TENANT SECURITY', value: 'PG16 RLS' },
     ],
-    link: 'https://github.com/jeevesh2515/cortex',
-    dateRange: 'MAY — JUN 2026',
+    link: 'https://github.com/jeevesh2515/finsentinel-case-study',
+    demo: 'https://finsentinel-chi.vercel.app/',
+    dateRange: 'OCT 2026',
     status: 'SHIPPED',
     featured: true,
     language: 'Python',
     steps: [
       {
-        name: 'Vault Parser',
-        detail: 'Markdown AST & Wikilink extraction',
-        latency: '15ms',
-        code: `# 1. Obsidian Vault AST Parser
-vault_graph = nx.DiGraph()
-for note in vault.iter_markdown():
-    vault_graph.add_edges_from(note.wikilinks)`,
+        name: 'Tenant Ingestion',
+        detail: 'PostgreSQL 16 row-level security',
+        latency: '<8ms',
+        code: `# 1. PostgreSQL 16 Row-Level Security
+SET LOCAL app.current_tenant_id = :tenant_id;
+SELECT * FROM transactions WHERE account_id = :acc;`,
       },
       {
-        name: 'LanceDB Index',
-        detail: 'Zero-cloud local vector search',
-        latency: '22ms',
-        code: `# 2. Local LanceDB Dense Query
-hits = table.search(query).limit(5).to_arrow()`,
+        name: '5-Node LangGraph',
+        detail: 'Stateful DAG evidence assembly',
+        latency: '18ms',
+        code: `# 2. LangGraph 5-Node Workflow
+workflow = StateGraph(AMLInvestigationState)
+workflow.add_node("gather_evidence", gather_evidence_node)
+workflow.add_node("pattern_match", smurfing_detector_node)`,
       },
       {
-        name: 'Graph Traversal',
-        detail: 'NetworkX multi-hop expansion',
-        latency: '8ms',
-        code: `# 3. NetworkX Multi-Hop Subgraph
-subgraph = nx.ego_graph(vault_graph, hits[0].id, radius=2)`,
+        name: 'O(n²) Query Fix',
+        detail: 'Benchmarked 1,070ms → 43.86ms p50',
+        latency: '43.86ms',
+        code: `# 3. O(n²) Retrieval Defect Fix
+# Pre-indexed hash map eliminates quadratic scan
+case_pack = assemble_case_pack_linear(tx_nodes)
+assert latency_ms < 60  # CI benchmark gate`,
       },
       {
-        name: 'MCP Server',
-        detail: 'Model Context Protocol tool dispatch',
-        latency: '0ms Egress',
-        code: `# 4. MCP Native Protocol Tool
-@mcp.tool()
-async def query_vault(q: str):
-    return ollama.generate("llama3:8b", context)`,
+        name: 'Human Sign-Off',
+        detail: 'Cryptographic hash audit verification',
+        latency: 'Enforced',
+        code: `# 4. Human-in-the-Loop Sign-Off Gate
+verify_sha256_audit_manifest(case_pack.evidence_hashes)
+assert reviewer.role == "COMPLIANCE_OFFICER"
+case.close(signed_by=reviewer.id)`,
       },
     ],
   },
   {
-    name: 'README Guardian',
-    tagline: 'Zero-Dependency CLI & Pre-Commit Linter for Technical Documentation',
-    taglineColor: 'text-neon-green',
+    name: 'World War B: Bugfront',
+    tagline: 'Style-Ranked 3D Browser FPS Built with Three.js & Rapier WASM',
+    taglineColor: 'text-amber-float',
     description:
-      'Developer tool that parses README markdown files into an AST to validate badge schemas, installation blocks, license clarity, and test coverage before committing. Includes GitHub Actions CI and Homebrew-ready distribution.',
+      'High-octane 3D browser FPS featuring a custom Three.js PBR rendering pipeline paired with Rapier3D WASM physics, procedural M4 viewmodels, wet-surface shaders, 8 escalating waves, and Supabase Realtime 1v1 duel room.',
     problem:
-      'Open-source documentation quickly decays with broken badges, missing installation steps, outdated license references, and missing architecture diagrams.',
+      'Browser-based 3D games frequently suffer from 100MB+ asset bloat, browser garbage collection stutters, and lack multiplayer state synchronization.',
     approach:
-      'Built a zero-external-dependency Markdown AST parser in Python with Typer & Rich CLI interfaces, validating required documentation blocks, license badges, quickstarts, and schema rules via pre-commit hooks and GitHub Actions.',
+      'Engineered a sub-22MB asset streaming pipeline, custom Three.js PBR materials, Rapier3D compiled to WebAssembly for deterministic physics, 7 DMC-style combat style ranks (D → FRONTBREAKER), and Supabase RLS profiles + Realtime 1v1 duel room.',
     result:
-      '15/15 unit & integration tests passing (100%), sub-10ms execution time, zero external runtime dependencies, full Ruff linter compliance, and automated pre-commit integration.',
+      'Stable 60 FPS in browser with instant load, 8 escalating waves ending in The Warden boss, 8 stackable augment perks, and live real-time bot-race multiplayer.',
     techStack: [
-      'Python 3.11+',
-      'Typer',
-      'Rich',
-      'Pytest',
-      'GitHub Actions CI',
-      'Pre-commit',
+      'TypeScript',
+      'Three.js',
+      'Rapier3D (WASM)',
+      'Supabase Realtime',
+      'WebGL',
+      'Tailwind CSS',
+      'Vite',
     ],
     stats: [
-      { label: 'TESTS PASSING', value: '15/15 (100%)' },
-      { label: 'EXTERNAL DEPS', value: '0' },
-      { label: 'LINTER COMPLIANCE', value: 'Ruff Pass' },
+      { label: 'TOTAL ASSET SIZE', value: '<22MB' },
+      { label: 'BROWSER FPS', value: '60 FPS' },
+      { label: 'PHYSICS ENGINE', value: 'Rapier WASM' },
     ],
-    link: 'https://github.com/jeevesh2515/readme-guardian',
-    dateRange: 'MAY 2026',
+    link: 'https://github.com/jeevesh2515/WWB',
+    demo: 'https://jeevesh2515.github.io/WWB/',
+    dateRange: 'AUG — OCT 2026',
+    status: 'SHIPPED',
+    featured: true,
+    language: 'TypeScript',
+    steps: [
+      {
+        name: 'Rapier WASM',
+        detail: 'Sub-millisecond rigid body physics',
+        latency: '<1ms',
+        code: `// 1. Rapier3D WebAssembly Physics
+const world = new RAPIER.World({ x: 0.0, y: -9.81, z: 0.0 });
+const body = world.createRigidBody(bodyDesc);`,
+      },
+      {
+        name: 'PBR Shaders',
+        detail: 'Procedural M4 gun viewmodel & wet surface',
+        latency: '60 FPS',
+        code: `// 2. Custom Wet-Surface & Viewmodel Shader
+material.onBeforeCompile = (shader) => {
+  shader.uniforms.uRoughnessPBR = { value: 0.22 };
+};`,
+      },
+      {
+        name: 'Style Scoring',
+        detail: '7 DMC-style ranks (D to FRONTBREAKER)',
+        latency: 'Real-time',
+        code: `// 3. Combat Style Decaying Engine
+styleRankSystem.registerHit({ hitType: 'CRIT_HEADSHOT', combo: 8 });
+assert(styleRankSystem.getCurrentRank() === 'FRONTBREAKER');`,
+      },
+      {
+        name: 'Supabase Realtime',
+        detail: '1v1 duel room & RLS match persistence',
+        latency: '<30ms',
+        code: `// 4. Multiplayer Realtime Channel
+const channel = supabase.channel('duel-room-101')
+  .on('broadcast', { event: 'state' }, ({ payload }) => syncOpponent(payload))
+  .subscribe();`,
+      },
+    ],
+  },
+  {
+    name: 'Pre-Push-Verify',
+    tagline: 'The Autonomous Security & Anti-Slop Firewall for AI Coding Agents',
+    taglineColor: 'text-error',
+    description:
+      'Zero-telemetry local guardrail that halts secret leaks, enforces Ponytail code pruning (delete, stdlib, native, yagni, shrink), and blocks pushes on failed tests before code reaches GitHub.',
+    problem:
+      'Autonomous AI pair programmers generate code bloat, hallucinated abstractions, and risk leaking API credentials or pushing untested diffs to production.',
+    approach:
+      'Engineered a lightweight pre-push Git hook scanner using 30+ regex rules and Shannon entropy to halt secret leaks, paired with 5 Ponytail anti-overengineering pruning rules and fail-closed test gates.',
+    result:
+      '100% blocked credential leaks, eliminated redundant code bloat across active repos, and fail-closed test gating in <100ms execution time.',
+    techStack: [
+      'Python 3.11+',
+      'Git Hooks',
+      'Shannon Entropy',
+      'Regex Scanner',
+      'Typer',
+      'Pytest',
+      'Bash',
+    ],
+    stats: [
+      { label: 'SECRET DETECTION', value: '30+ Rules' },
+      { label: 'SCAN LATENCY', value: '<100ms' },
+      { label: 'GATE INTEGRITY', value: 'Fail-Closed' },
+    ],
+    link: 'https://github.com/jeevesh2515/pre-push-verify',
+    dateRange: 'OCT 2026',
     status: 'SHIPPED',
     language: 'Python',
     steps: [
       {
-        name: 'AST Parsing',
-        detail: 'Zero-dependency markdown lexer',
-        latency: '3ms',
-        code: `# 1. Zero-Dependency Markdown AST
-ast = MarkdownASTParser.parse(readme_content)`,
+        name: 'Diff Scanner',
+        detail: 'High-entropy token & secret scan',
+        latency: '<20ms',
+        code: `# 1. Shannon Entropy & Credential Scanner
+entropy = calculate_shannon_entropy(token)
+if entropy > 4.5 and match_secret_rules(token):
+    halt_push("Potential API credential detected")`,
       },
       {
-        name: 'Badge Audit',
-        detail: 'CI status & license badge schema',
-        latency: '<1ms',
-        code: `# 2. Badge & Metadata Schema Lint
-report.assert_badge_schema(ast.badges)`,
+        name: 'Ponytail Pruner',
+        detail: '5 anti-bloat pruning actions',
+        latency: '<15ms',
+        code: `# 2. Ponytail Anti-Overengineering Audit
+report = audit_pruning_rules(diff, rules=["delete", "stdlib", "native", "yagni", "shrink"])
+assert report.is_lean`,
       },
       {
-        name: 'Section Check',
-        detail: 'Installation & Architecture verification',
-        latency: '<1ms',
-        code: `# 3. Required Section Validation
-report.assert_section_exists(ast, "Installation")`,
+        name: 'Test Gate',
+        detail: 'Pytest & Vitest auto-runner',
+        latency: 'Pass',
+        code: `# 3. Fail-Closed Test Verification
+result = run_local_test_suite()
+if result.exit_code != 0:
+    sys.exit(1) # Halt push on failed test`,
       },
       {
-        name: 'Pre-Commit Gate',
-        detail: 'Atomic Git hook execution',
-        latency: '100% Pass',
-        code: `# 4. Pre-Commit Interceptor
-exit_code = 0 if report.is_clean else 1
-sys.exit(exit_code)`,
+        name: 'Push Signed',
+        detail: 'Clean verification before remote push',
+        latency: '100% Safe',
+        code: `# 4. Git Push Approved
+logger.info("Verification passed: diff is lean and secure. Push permitted.")
+sys.exit(0)`,
       },
     ],
   },
@@ -365,11 +448,137 @@ return d3_force_layout.render(experts)`,
     ],
   },
   {
+    name: 'Cortex',
+    tagline: 'Local-First Graph-RAG & Second Brain MCP for Obsidian Vaults',
+    taglineColor: 'text-primary-container',
+    description:
+      'Privacy-first knowledge management system integrating local LanceDB vector search with NetworkX Wikilink graph traversal. Exposes a Model Context Protocol (MCP) server for Claude Desktop and local Ollama inference with zero cloud egress.',
+    problem:
+      'Note-taking tools like Obsidian store rich personal knowledge in Markdown files, but standard LLM tools require transmitting sensitive personal notes to third-party cloud APIs.',
+    approach:
+      'Architected local-first vector indexing via LanceDB combined with dynamic NetworkX graph expansion of [[Wikilinks]] and frontmatter metadata. Implemented native Model Context Protocol (MCP) server tools allowing Claude Desktop and local Ollama instances to query notes semantically and topologically.',
+    result:
+      '100% local privacy guarantee with zero cloud egress, sub-50ms local retrieval, and seamless integration as an MCP server with Claude Desktop and Ollama.',
+    techStack: [
+      'Python 3.11+',
+      'LanceDB',
+      'NetworkX',
+      'Ollama',
+      'Model Context Protocol (MCP)',
+      'FastAPI',
+      'Obsidian API',
+    ],
+    stats: [
+      { label: 'LOCAL PRIVACY', value: '100%' },
+      { label: 'CLOUD EGRESS', value: '0ms' },
+      { label: 'SERVER SPEC', value: 'MCP Native' },
+    ],
+    link: 'https://github.com/jeevesh2515/cortex',
+    dateRange: 'MAY — JUN 2026',
+    status: 'SHIPPED',
+    language: 'Python',
+    steps: [
+      {
+        name: 'Vault Parser',
+        detail: 'Markdown AST & Wikilink extraction',
+        latency: '15ms',
+        code: `# 1. Obsidian Vault AST Parser
+vault_graph = nx.DiGraph()
+for note in vault.iter_markdown():
+    vault_graph.add_edges_from(note.wikilinks)`,
+      },
+      {
+        name: 'LanceDB Index',
+        detail: 'Zero-cloud local vector search',
+        latency: '22ms',
+        code: `# 2. Local LanceDB Dense Query
+hits = table.search(query).limit(5).to_arrow()`,
+      },
+      {
+        name: 'Graph Traversal',
+        detail: 'NetworkX multi-hop expansion',
+        latency: '8ms',
+        code: `# 3. NetworkX Multi-Hop Subgraph
+subgraph = nx.ego_graph(vault_graph, hits[0].id, radius=2)`,
+      },
+      {
+        name: 'MCP Server',
+        detail: 'Model Context Protocol tool dispatch',
+        latency: '0ms Egress',
+        code: `# 4. MCP Native Protocol Tool
+@mcp.tool()
+async def query_vault(q: str):
+    return ollama.generate("llama3:8b", context)`,
+      },
+    ],
+  },
+  {
+    name: 'README Guardian',
+    tagline: 'Zero-Dependency CLI & Pre-Commit Linter for Technical Documentation',
+    taglineColor: 'text-neon-green',
+    description:
+      'Developer tool that parses README markdown files into an AST to validate badge schemas, installation blocks, license clarity, and test coverage before committing. Available on PyPI and npm with GitHub Actions CI integration.',
+    problem:
+      'Open-source documentation quickly decays with broken badges, missing installation steps, outdated license references, and missing architecture diagrams.',
+    approach:
+      'Built a zero-external-dependency Markdown AST parser in Python with Typer & Rich CLI interfaces, validating required documentation blocks, license badges, quickstarts, and schema rules via pre-commit hooks and GitHub Actions.',
+    result:
+      '15/15 unit & integration tests passing (100%), sub-10ms execution time, zero external runtime dependencies, full Ruff linter compliance, and automated pre-commit integration.',
+    techStack: [
+      'Python 3.11+',
+      'Typer',
+      'Rich',
+      'Pytest',
+      'GitHub Actions CI',
+      'Pre-commit',
+    ],
+    stats: [
+      { label: 'TESTS PASSING', value: '15/15 (100%)' },
+      { label: 'EXTERNAL DEPS', value: '0' },
+      { label: 'PACKAGE DIST', value: 'PyPI / npm' },
+    ],
+    link: 'https://github.com/jeevesh2515/readme-guardian',
+    dateRange: 'MAY 2026',
+    status: 'SHIPPED',
+    language: 'Python',
+    steps: [
+      {
+        name: 'AST Parsing',
+        detail: 'Zero-dependency markdown lexer',
+        latency: '3ms',
+        code: `# 1. Zero-Dependency Markdown AST
+ast = MarkdownASTParser.parse(readme_content)`,
+      },
+      {
+        name: 'Badge Audit',
+        detail: 'CI status & license badge schema',
+        latency: '<1ms',
+        code: `# 2. Badge & Metadata Schema Lint
+report.assert_badge_schema(ast.badges)`,
+      },
+      {
+        name: 'Section Check',
+        detail: 'Installation & Architecture verification',
+        latency: '<1ms',
+        code: `# 3. Required Section Validation
+report.assert_section_exists(ast, "Installation")`,
+      },
+      {
+        name: 'Pre-Commit Gate',
+        detail: 'Atomic Git hook execution',
+        latency: '100% Pass',
+        code: `# 4. Pre-Commit Interceptor
+exit_code = 0 if report.is_clean else 1
+sys.exit(exit_code)`,
+      },
+    ],
+  },
+  {
     name: 'Shorty',
     tagline: 'Autonomous AI YouTube Shorts Generator & Video Automation Engine',
     taglineColor: 'text-error',
     description:
-      'Automated pipeline that ingests prompts or articles, writes viral retention-optimized scripts via Groq, generates AI voiceovers, synchronizes word-level subtitles, and stitches final MP4 videos with FFmpeg in a containerized environment on port 8787.',
+      'Automated pipeline that ingests prompts or articles, writes viral retention-optimized scripts via Groq, generates AI voiceovers, synchronizes word-level subtitles, and stitches final MP4 videos with FFmpeg in a containerized environment.',
     problem:
       'Producing high-retention short-form video content requires hours of manual scriptwriting, voice recording, subtitle alignment, asset gathering, and video editing.',
     approach:
@@ -391,6 +600,7 @@ return d3_force_layout.render(experts)`,
       { label: 'DEPLOYMENT', value: 'Dockerized' },
     ],
     link: 'https://github.com/jeevesh2515/shorty',
+    demo: 'https://shorty-alpha-three.vercel.app',
     dateRange: 'MAR — APR 2026',
     status: 'SHIPPED',
     language: 'TypeScript',

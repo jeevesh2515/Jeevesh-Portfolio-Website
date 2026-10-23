@@ -3,7 +3,7 @@ import { Cpu } from 'lucide-react';
 
 const EXPERIENCES = [
   {
-    role: 'AI-First Software Engineer & Data Analyst',
+    role: 'AI-First Software Engineer and Data Analyst',
     company: 'RISIDIO',
     location: 'LONDON, UK',
     dateRange: 'SEP 2025 — PRESENT',
@@ -12,14 +12,13 @@ const EXPERIENCES = [
     dotColor: 'bg-neon-green',
     ledColor: 'shadow-[0_0_10px_#39ff14]',
     achievements: [
-      'Built and shipped a Web3 Creative Revenue & Rights Dashboard in Next.js, integrating smart contract logic for automated multi-party royalty distribution',
-      'Engineered automated ETL pipelines aggregating multi-source royalty and financial data into a centralised dashboard',
-      'Contributed to building the AI-First Academy — internal LLM and MLOps upskilling curriculum',
-      'Implemented JWT authentication, bcrypt, rate limiting, and Bandit static analysis; maintained CI/CD via GitHub Actions',
+      'Halved finance reporting time by building automated ETL pipelines that consolidate multi-source royalty and financial data into a single reporting layer.',
+      'Shipped a Web3 revenue and rights dashboard (Next.js, TypeScript) whose ERC-4337 smart contracts automate multi-party royalty distribution, settling on-chain in under 4 seconds.',
+      'Hardened services with JWT, bcrypt and rate limiting; implemented GitHub Actions CI/CD; and developed internal LLM enablement material.',
     ],
   },
   {
-    role: 'Web Data Analyst & Web Developer',
+    role: 'Web Data Analyst and Developer',
     company: 'JAVISH JEWELLERY',
     location: 'MUMBAI, INDIA',
     dateRange: 'APR 2025 — SEP 2025',
@@ -28,9 +27,9 @@ const EXPERIENCES = [
     dotColor: 'bg-primary-container',
     ledColor: 'shadow-[0_0_10px_#fbbf24]',
     achievements: [
-      'Architected multi-source ETL/ELT pipelines using Databricks and Apache Spark, cutting manual reporting time by 50%',
-      'Built ML models for customer segmentation and demand forecasting, improving inventory efficiency by 25%',
-      'Designed Power BI and Tableau dashboards with A/B-tested KPI frameworks',
+      'Cut manual reporting time by 50% with multi-source ETL/ELT pipelines on Databricks and Apache Spark.',
+      'Improved inventory efficiency by 25% with customer segmentation and demand-forecasting models used by senior leadership.',
+      'Designed interactive business intelligence dashboards with automated data validation and KPI frameworks.',
     ],
   },
   {
@@ -42,9 +41,9 @@ const EXPERIENCES = [
     glowColor: 'border-secondary-container/40',
     dotColor: 'bg-secondary-container',
     achievements: [
-      'Built and productionised end-to-end ML pipelines on 1M+ records using XGBoost and LSTM, achieving 96% prediction accuracy — 12% above industry benchmark',
-      'Engineered ETL workflows across AWS and Azure with 99%+ uptime; implemented MLOps monitoring and SHAP/LIME explainability',
-      'Supported deployment of 5+ ML models with full observability stack',
+      'Trained, evaluated and deployed 5+ XGBoost and LSTM models in Python on 1M+ educational records, reaching 96% accuracy, with MLOps monitoring and SHAP/LIME explainability written for non-technical stakeholders.',
+      'Kept ETL workflows on AWS and Azure above 99% uptime, and mentored incoming apprentices for 3 months.',
+      'Automated data ingestion and preprocessing pipelines across cloud storage and relational databases.',
     ],
   },
 ];

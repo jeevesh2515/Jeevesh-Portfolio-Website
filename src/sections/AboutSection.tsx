@@ -4,28 +4,31 @@ import NeuralNetworkHologram from '@/components/NeuralNetworkHologram';
 import { Github, Linkedin, ExternalLink } from 'lucide-react';
 
 const HIGHLIGHT_TERMS: Record<string, string> = {
-  'Senior AI Systems Engineer & Open-Source Architect': 'text-primary font-bold',
+  'AI Engineer': 'text-primary font-bold',
+  '3.5 years of Python': 'text-on-surface font-bold',
   'stateful agentic workflows': 'text-secondary-container font-semibold',
-  'sub-second streaming voice AI': 'text-neon-green font-semibold',
-  'hybrid Graph-RAG': 'text-cyber-purple font-semibold',
-  'deterministic safety evaluation': 'text-primary font-semibold',
-  '<380ms glass-to-glass': 'text-secondary-container font-bold',
+  'real-time voice agent': 'text-neon-green font-semibold',
+  'VoxFlow Voice Agent': 'text-secondary-container font-bold',
+  'Clinical Evidence RAG Agent': 'text-primary font-bold',
+  'FinSentinel AML Engine': 'text-neon-green font-bold',
+  'World War B': 'text-amber-float font-bold',
+  'Pre-Push-Verify': 'text-error font-bold',
   '0.98 Faithfulness': 'text-neon-green font-bold',
-  '258 passing tests': 'text-secondary-container font-bold',
-  'VoxFlow Voice Agent': 'text-secondary-container',
-  'Clinical RAG Agent': 'text-primary',
-  'Cortex': 'text-cyber-purple',
-  'ExpertIQ Copilot': 'text-primary',
-  'Model Context Protocol (MCP)': 'text-secondary-container',
-  'MSc Information Systems': 'text-primary',
+  '43.86ms p50': 'text-secondary-container font-bold',
+  '963 backend tests': 'text-secondary-container font-bold',
+  '771 tests': 'text-neon-green font-bold',
+  '250+ automated tests': 'text-primary font-bold',
+  'MSc Information Systems': 'text-primary font-semibold',
+  'Risidio': 'text-neon-green font-semibold',
   'LangGraph': 'text-secondary-container',
+  'Model Context Protocol (MCP)': 'text-secondary-container',
 };
 
 const SPECIALIZATIONS = [
-  { label: 'STATEFUL AGENTS (LANGGRAPH)', color: 'border-secondary-container/30 text-secondary-container' },
-  { label: 'STREAMING VOICE AI (<380ms)', color: 'border-neon-green/30 text-neon-green' },
-  { label: 'HYBRID RAG & GRAPH-RAG (MCP)', color: 'border-cyber-purple/30 text-cyber-purple' },
-  { label: 'SAFETY EVALS & GUARDRAILS (RAGAS)', color: 'border-primary/30 text-primary' },
+  { label: 'STATEFUL AGENTS & LANGGRAPH (DAGs)', color: 'border-secondary-container/30 text-secondary-container' },
+  { label: 'VOICE AI & TELEPHONY (<380ms)', color: 'border-neon-green/30 text-neon-green' },
+  { label: 'GUARDRAILED HEALTHCARE & AML RAG', color: 'border-primary/30 text-primary' },
+  { label: 'SAFETY EVALS & CI GATES (RAGAS)', color: 'border-cyber-purple/30 text-cyber-purple' },
 ];
 
 function HighlightText({ text }: { text: string }) {
@@ -121,7 +124,7 @@ export default function AboutSection() {
           {/* Right: Content */}
           <div className="lg:col-span-3">
             <h2 className="reveal-up font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-6">
-              ARCHITECTING PRODUCTION AI SYSTEMS
+              ENGINEERING AUDITABLE AI SYSTEMS
             </h2>
 
             <div
@@ -136,13 +139,13 @@ export default function AboutSection() {
               </div>
               <div className="font-body text-body-md text-on-surface-variant leading-relaxed space-y-4 relative z-10">
                 <p>
-                  <HighlightText text="Senior AI Systems Engineer & Open-Source Architect with 3+ years of experience designing and shipping production-grade LLM pipelines, real-time agentic workflows, and distributed data systems. Specializing in stateful agentic workflows (LangGraph) and sub-second streaming voice AI with <380ms glass-to-glass latency." />
+                  <HighlightText text="AI Engineer with 3.5 years of Python across machine learning, data engineering, and production software, focused on owning Generative AI applications and agents end to end. Built three agentic systems with live demos, including a guardrailed healthcare RAG agent, a real-time voice agent with tool-calling workflow automation, and an AML investigation agent with human sign-off." />
                 </p>
                 <p>
-                  <HighlightText text="Creator of open-source flagship architectures: VoxFlow Voice Agent (bi-directional PCM streaming with instant barge-in), Clinical RAG Agent (evidence-based hypertension care achieving 0.98 Faithfulness across 258 passing tests), Cortex (local-first LanceDB + NetworkX Graph-RAG Model Context Protocol (MCP) server), and ExpertIQ Copilot (6-node multi-agent research intelligence)." />
+                  <HighlightText text="Experienced with retrieval, evaluation harnesses (Ragas, LangSmith), zero-invention grounding, refusal paths, audit trails, and regression benchmark gates. Creator of flagship architectures: VoxFlow Voice Agent (telephony pipeline with 963 backend tests and <380ms turnaround), Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ automated tests, deterministic MCP calculators), FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS), World War B (3D FPS with Rapier WASM physics), and Pre-Push-Verify (pre-push security firewall)." />
                 </p>
                 <p>
-                  <HighlightText text="MSc Information Systems, University of Nottingham. Currently engineering production AI platforms and Web3 systems at Risidio (London). Committed to deterministic safety evaluation, zero-hallucination grounding, and sub-second response architectures." />
+                  <HighlightText text="MSc Information Systems and Operations Management (University of Nottingham) and BEng Information Technology (Mumbai University, GPA 9.2/10). Currently AI-First Software Engineer and Data Analyst at Risidio (London). Nottingham, UK based — open to relocate and seeking sponsorship for AI engineering roles across the UK." />
                 </p>
               </div>
 
@@ -189,7 +192,7 @@ export default function AboutSection() {
             <div className="flex items-center gap-3 mt-8 reveal-up" style={{ transitionDelay: '0.45s' }}>
               <div className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse led-indicator" />
               <p className="font-terminal text-sm text-on-surface-variant">
-                Core Focus: Real-time low-latency voice pipelines, multi-agent LangGraph orchestration, hybrid vector + knowledge graph retrieval (MCP), and automated Ragas evaluation suites.
+                Core Focus: Grounded output, bounded tool safety, tenant isolation (RLS), and regression evaluation suites published with verified benchmarks.
               </p>
             </div>
           </div>

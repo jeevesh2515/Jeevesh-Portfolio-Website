@@ -4,31 +4,31 @@ import { Github, Linkedin, Sparkles, ArrowRight } from 'lucide-react';
 
 const FLOATING_WORDS = [
   { text: 'LangGraph', top: '10%', delay: '0s', duration: '35s', direction: 'right', color: 'text-cyan-float' },
-  { text: 'Silero VAD', top: '16%', delay: '2s', duration: '45s', direction: 'left', color: 'text-amber-float' },
-  { text: 'Deepgram Nova-2', top: '24%', delay: '5s', duration: '40s', direction: 'right', color: 'text-cyan-float' },
+  { text: 'FinSentinel AML', top: '16%', delay: '2s', duration: '45s', direction: 'left', color: 'text-green-float' },
+  { text: 'Amazon Connect', top: '24%', delay: '5s', duration: '40s', direction: 'right', color: 'text-amber-float' },
   { text: '<380ms Latency', top: '19%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
-  { text: 'LanceDB Graph-RAG', top: '13%', delay: '1s', duration: '50s', direction: 'right', color: 'text-cyan-float' },
+  { text: 'PostgreSQL 16 RLS', top: '13%', delay: '1s', duration: '50s', direction: 'right', color: 'text-cyan-float' },
   { text: 'MCP Protocol', top: '34%', delay: '3s', duration: '38s', direction: 'left', color: 'text-cyan-float' },
-  { text: 'Groq Llama 3.3 70B', top: '39%', delay: '0s', duration: '42s', direction: 'right', color: 'text-amber-float' },
-  { text: '16kHz PCM Stream', top: '54%', delay: '6s', duration: '32s', direction: 'right', color: 'text-green-float' },
-  { text: 'Cohere Rerank v3.5', top: '48%', delay: '2s', duration: '48s', direction: 'left', color: 'text-cyan-float' },
-  { text: 'NetworkX Graph', top: '64%', delay: '0s', duration: '55s', direction: 'right', color: 'text-amber-float' },
+  { text: 'Groq Llama 3.3', top: '39%', delay: '0s', duration: '42s', direction: 'right', color: 'text-amber-float' },
+  { text: '43.86ms p50 Assembly', top: '54%', delay: '6s', duration: '32s', direction: 'right', color: 'text-green-float' },
+  { text: '963 Tests Passing', top: '48%', delay: '2s', duration: '48s', direction: 'left', color: 'text-cyan-float' },
+  { text: 'World War B (WASM)', top: '64%', delay: '0s', duration: '55s', direction: 'right', color: 'text-amber-float' },
   { text: '0.98 Faithfulness', top: '68%', delay: '4s', duration: '36s', direction: 'left', color: 'text-green-float' },
   { text: 'Ragas & LangSmith', top: '78%', delay: '0s', duration: '40s', direction: 'right', color: 'text-cyan-float' },
-  { text: '258 Tests Passing', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
+  { text: '771 Tests (AML)', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
   { text: 'FastAPI WebSockets', top: '88%', delay: '7s', duration: '45s', direction: 'right', color: 'text-amber-float' },
-  { text: 'Deterministic Evals', top: '85%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
-  { text: 'Next.js 16 + React 19', top: '92%', delay: '5s', duration: '50s', direction: 'right', color: 'text-green-float' },
-  { text: 'Multi-Agent Mesh', top: '15%', delay: '3s', duration: '44s', direction: 'left', color: 'text-amber-float' },
-  { text: 'Dockerized FFmpeg', top: '31%', delay: '1s', duration: '39s', direction: 'right', color: 'text-green-float' },
-  { text: 'Zero-Lag Barge-in', top: '43%', delay: '4s', duration: '47s', direction: 'left', color: 'text-cyan-float' },
+  { text: 'Zero-Invention Grounding', top: '85%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
+  { text: 'Pre-Push-Verify', top: '92%', delay: '5s', duration: '50s', direction: 'right', color: 'text-green-float' },
+  { text: '5-Node LangGraph DAG', top: '15%', delay: '3s', duration: '44s', direction: 'left', color: 'text-amber-float' },
+  { text: 'Deterministic MCP Calc', top: '31%', delay: '1s', duration: '39s', direction: 'right', color: 'text-green-float' },
+  { text: 'PBKDF2 PIN Auth', top: '43%', delay: '4s', duration: '47s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Local-First Privacy', top: '47%', delay: '2s', duration: '33s', direction: 'right', color: 'text-green-float' },
-  { text: '100% Safety Refusal', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
+  { text: '100% Tool Safety', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
   { text: 'D3 3D Force Graph', top: '72%', delay: '0s', duration: '37s', direction: 'right', color: 'text-green-float' },
   { text: 'AST Markdown Linter', top: '94%', delay: '3s', duration: '43s', direction: 'left', color: 'text-cyan-float' },
-  { text: 'Open-Source Architect', top: '76%', delay: '5s', duration: '46s', direction: 'right', color: 'text-amber-float' },
+  { text: 'Human Sign-Off Gate', top: '76%', delay: '5s', duration: '46s', direction: 'right', color: 'text-amber-float' },
   { text: 'Stateful DAGs', top: '57%', delay: '8s', duration: '52s', direction: 'left', color: 'text-cyan-float' },
-  { text: 'ElevenLabs Streaming', top: '28%', delay: '9s', duration: '38s', direction: 'right', color: 'text-green-float' },
+  { text: '16kHz PCM Stream', top: '28%', delay: '9s', duration: '38s', direction: 'right', color: 'text-green-float' },
 ];
 
 export default function HeroSection() {
@@ -128,7 +128,7 @@ export default function HeroSection() {
             transitionDelay: '0.45s',
           }}
         >
-          SENIOR AI SYSTEMS ENGINEER & OPEN-SOURCE ARCHITECT
+          AI ENGINEER | LLM APPLICATIONS, AGENTS, RAG & VOICE AI
         </h2>
 
         {/* Value Proposition Description */}
@@ -136,12 +136,13 @@ export default function HeroSection() {
           className="font-body text-sm sm:text-base text-on-surface-variant max-w-3xl mb-8 sm:mb-10 reveal-up leading-relaxed"
           style={{ transitionDelay: '0.55s' }}
         >
-          Architecting <span className="text-on-surface font-semibold">stateful agentic workflows</span> (LangGraph),{' '}
-          <span className="text-secondary-container font-semibold">sub-second streaming voice AI</span> (&lt;380ms WebSockets),{' '}
-          <span className="text-primary font-semibold">local-first Graph-RAG & MCP servers</span>, and{' '}
-          <span className="text-neon-green font-semibold">deterministic safety evaluation suites</span>.
-          <span className="block mt-1 text-on-surface-variant/90 text-xs sm:text-sm">
-            MSc Information Systems (Nottingham) · currently @ Risidio (London) · Open to Senior AI & Agentic roles in the UK.
+          AI Engineer with <span className="text-on-surface font-semibold">3.5 years of Python</span> across machine learning, data engineering, and production software.
+          Built <span className="text-secondary-container font-semibold">three agentic systems with live demos</span>:{' '}
+          a <span className="text-primary font-semibold">guardrailed healthcare RAG agent</span> (0.98 Faithfulness, 250+ tests),{' '}
+          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (&lt;380ms, 963 tests), and{' '}
+          an <span className="text-neon-green font-semibold">AML investigation assistant</span> with human sign-off (43.86ms p50, 771 tests).
+          <span className="block mt-2 text-on-surface-variant/90 text-xs sm:text-sm">
+            MSc Information Systems (Nottingham) · currently @ Risidio (London) · Nottingham, UK (Open to Relocate / Remote).
           </span>
         </p>
 
@@ -149,35 +150,39 @@ export default function HeroSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 glass-panel p-4 md:p-5 rounded-xl w-full max-w-4xl reveal-up border-t border-l border-white/10" style={{ transitionDelay: '0.65s' }}>
           <div className="flex flex-col items-center text-center md:border-r border-glass-border md:pr-2">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Location</span>
-            <span className="font-terminal text-primary text-[14px] md:text-[15px]">LONDON, UK</span>
+            <span className="font-terminal text-primary text-[14px] md:text-[15px]">NOTTINGHAM, UK</span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">OPEN TO RELOCATE</span>
           </div>
           <div className="flex flex-col items-center text-center md:border-r border-glass-border md:pr-2">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Focus</span>
-            <span className="font-terminal text-primary text-[14px] md:text-[15px]">AGENTIC AI & VOICE</span>
+            <span className="font-terminal text-primary text-[14px] md:text-[15px]">AGENTS, RAG & VOICE</span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">LANGGRAPH · FASTAPI</span>
           </div>
           <div className="flex flex-col items-center text-center md:border-r border-glass-border md:pr-2">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Experience</span>
-            <span className="font-terminal text-primary text-[14px] md:text-[15px]">3+ YEARS</span>
+            <span className="font-terminal text-primary text-[14px] md:text-[15px]">3.5 YEARS</span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">PRODUCTION PYTHON</span>
           </div>
           <div className="flex flex-col items-center text-center">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Availability</span>
             <span className="font-terminal text-neon-green text-[14px] md:text-[15px] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" /> OPEN (UK VISA)
             </span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">SPONSORSHIP / HYBRID</span>
           </div>
         </div>
 
         {/* Metrics */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-10 reveal-up" style={{ transitionDelay: '0.75s' }}>
           {[
-            { value: '<380ms', label: 'Voice Latency', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
-            { value: '258', label: 'Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
-            { value: '0.98', label: 'RAG Faithfulness', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
-            { value: '100%', label: 'Local MCP Privacy', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
+            { value: '<380ms', label: 'Voice Latency (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
+            { value: '43.86ms', label: 'p50 Assembly (FinSentinel)', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
+            { value: '1,980+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
+            { value: '0.98', label: 'Faithfulness (Ragas Evals)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
           ].map((m, i) => (
             <div key={i} className={`glass-panel px-4 py-2.5 md:px-6 md:py-3 rounded-md flex items-center gap-3 border transition-colors ${m.color}`}>
               <span className="font-terminal text-primary text-lg sm:text-xl font-bold">{m.value}</span>
-              <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-wider w-20 text-left leading-tight">{m.label}</span>
+              <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-wider w-24 text-left leading-tight">{m.label}</span>
             </div>
           ))}
         </div>
@@ -189,7 +194,7 @@ export default function HeroSection() {
             onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-container via-cyber-purple to-secondary-container text-background font-label text-label-mono tracking-widest uppercase rounded font-bold transition-all hover:shadow-[0_0_30px_rgba(184,71,255,0.6)] hover:scale-[1.02]"
           >
-            <Sparkles size={16} /> Explore 7 Shipped AI Systems <ArrowRight size={15} />
+            <Sparkles size={16} /> Explore Shipped AI Systems <ArrowRight size={15} />
           </a>
           <a
             href="#contact"
