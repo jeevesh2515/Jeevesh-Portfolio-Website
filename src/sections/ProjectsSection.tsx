@@ -46,7 +46,7 @@ const PROJECTS: Project[] = [
     approach:
       'Amazon Connect + Lex V2 (eu-west-2) bridge → HMAC-SHA256 Lambda → FastAPI turn engine → custom AgentRunner state machine on Groq LLMs. 22 identity-scoped tools with 2FA caller verification, PBKDF2 PIN binding (310k iterations), exact-DID tenant routing, and zero-invention spoken-fact grounding guards: when a tool returns no record, the agent says so instead of guessing.',
     result:
-      '963 backend tests passing on snapshot, 100% security compliance across 30 voice evaluation scenarios, 85%+ tool selection accuracy, zero cross-tenant leaks with 3-tier RBAC; provisioned AWS infrastructure with Terraform.',
+      '963 backend tests passing on snapshot, 40/40 synthetic voice evaluation scenarios passed in a private run, tenant isolation with 3-tier RBAC; provisioned AWS infrastructure with Terraform.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -62,7 +62,7 @@ const PROJECTS: Project[] = [
     stats: [
       { label: 'BACKEND TESTS', value: '963 Passing' },
       { label: 'LAB SERVER TURN', value: '566ms p50 (mock, n=5)' },
-      { label: 'TOOL SECURITY', value: '100% (22 Tools)' },
+      { label: 'VOICE EVAL', value: '40/40 synthetic' },
     ],
     link: 'https://github.com/jeevesh2515/voxflow-voice-agent-case-study',
     demo: 'https://www.voxflow.cc/',
@@ -108,16 +108,16 @@ stream_pcm_to_telephony(turn.audio_stream)`,
   },
   {
     name: 'Clinical Evidence RAG Agent',
-    tagline: 'Guardrailed Healthcare AI Agent (0.98 Faithfulness, 250+ Tests)',
+    tagline: 'Guardrailed Healthcare AI Agent (55 Golden Cases, 250+ Tests)',
     taglineColor: 'text-primary',
     description:
-      'FastAPI service around a stateful LangGraph agent that evaluates query context, routes each of six intents to deterministic tools such as clinical calculators and care-gap rules or hybrid RAG, and refuses unsafe medical requests before any LLM call.',
+      'FastAPI service around a stateful LangGraph agent that evaluates query context, routes each of six intents to deterministic tools such as clinical calculators and care-gap rules or hybrid RAG, and refuses recognised unsafe medical requests before any LLM call.',
     problem:
       'Generic AI chatbots cannot safely operate in clinical environments: standard vector RAG suffers semantic noise, unconstrained LLMs hallucinate drug dosages, ignore emergency contraindications, and provide dangerous medical advice.',
     approach:
-      'Stateful LangGraph agent routes 6 clinical intents: pre-retrieval triage filter refuses emergency and non-clinical requests before any LLM call; deterministic MCP calculators (eGFR CKD-EPI, MAP, pulse pressure, BMI) handle clinical arithmetic; OKF 27-concept knowledge spine with hybrid Cohere dense + BM25 sparse search and Cohere rerank-v3.5.',
+      'Stateful LangGraph agent routes 6 clinical intents: a rule-based pre-retrieval filter refuses recognised diagnosis, prescribing, dosing and emergency phrasings before any LLM call; deterministic calculators (eGFR CKD-EPI, MAP, pulse pressure, BMI) handle clinical arithmetic; OKF 27-concept knowledge spine with hybrid Cohere dense + BM25 sparse search and Cohere rerank-v3.5.',
     result:
-      'Scored 0.98 faithfulness (LLM-as-judge) on 55 golden clinical cases against 0.81 for a raw GPT-4o baseline, with context recall 0.95 vs 0.74, gated in CI with 250+ automated tests, SSRF protection, SHA-256 audit manifests, and non-root Docker.',
+      'Evaluation set of 55 golden clinical cases and 250+ automated tests run in CI, with SSRF protection, SHA-256 audit manifests, and non-root Docker.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -131,9 +131,9 @@ stream_pcm_to_telephony(turn.audio_stream)`,
       'TypeScript',
     ],
     stats: [
-      { label: 'FAITHFULNESS', value: '0.98' },
+      { label: 'GOLDEN CASES', value: '55' },
       { label: 'PASSING TESTS', value: '250+' },
-      { label: 'CONTEXT RECALL', value: '0.95' },
+      { label: 'OKF CONCEPTS', value: '27' },
     ],
     link: 'https://github.com/jeevesh2515/clinical-rag-agent',
     demo: 'https://clinical-workflows.vercel.app',
@@ -145,7 +145,7 @@ stream_pcm_to_telephony(turn.audio_stream)`,
       {
         name: 'Safety Routing',
         detail: 'Pre-retrieval emergency gate',
-        latency: '<5ms',
+        latency: 'Rules',
         code: `# 1. Emergency Safety Filter (Pre-LLM)
 if state["risk_tier"] == SafetyTier.EMERGENCY:
     return "immediate_triage_refusal_escalation"`,
@@ -153,32 +153,30 @@ if state["risk_tier"] == SafetyTier.EMERGENCY:
       {
         name: 'OKF Retrieval',
         detail: 'Dense + BM25 sparse hybrid search',
-        latency: '45ms',
+        latency: 'Hybrid',
         code: `# 2. Hybrid Cohere + BM25 Retrieval
 docs = await hybrid_retriever.search(query)
 reranked = cohere.rerank(docs, top_k=3)`,
       },
       {
         name: 'Deterministic Calc',
-        detail: 'eGFR, MAP, and BMI MCP calculators',
-        latency: '<2ms',
+        detail: 'eGFR, MAP, and BMI calculators',
+        latency: 'Deterministic',
         code: `# 3. Deterministic Clinical Calculators
-egfr = 142 * (min(scr / 0.9, 1) ** -0.302) * (0.9938 ** age)
-verify_dosage_threshold(egfr)`,
+egfr = 141 * (ratio ** alpha) * (0.993 ** age) * sex_factor`,
       },
       {
-        name: 'Ragas Evaluation',
-        detail: 'LangSmith golden benchmark suite',
+        name: 'Golden-Case Evaluation',
+        detail: '55-case golden evaluation set',
         latency: 'Pass',
-        code: `# 4. LangSmith Evals (0.98 Faithfulness)
-eval_result = ragas_evaluator.evaluate(state)
-assert eval_result.faithfulness >= 0.98`,
+        code: `# 4. Golden-Case Evaluation (55 cases)
+metrics = compute_dataset_metrics(responses, dataset)`,
       },
     ],
   },
   {
     name: 'FinSentinel AML Engine',
-    tagline: 'Evidence-Backed AML Investigation Agent (43.86ms p50, 771 Tests)',
+    tagline: 'Evidence-Backed AML Investigation Agent (43.86ms p50, 919 Tests)',
     taglineColor: 'text-neon-green',
     description:
       'Five-node LangGraph workflow (Python, FastAPI, PostgreSQL 16 row-level security) that assembles evidence into a reviewable case pack; drafts must cite hash-verified evidence or abstain, and only a named human reviewer can close a case.',
@@ -187,7 +185,7 @@ assert eval_result.faithfulness >= 0.98`,
     approach:
       'Architected tenant-scoped PostgreSQL 16 RLS transaction ingestion with append-only cryptographic audit trails. Engineered a 5-node LangGraph DAG. Discovered and fixed an O(n²) retrieval defect that passed every existing test, cutting pack assembly from 1,070ms to 43.86ms p50, locked with a CI benchmark gate (p95 < 60ms).',
     result:
-      '771 tests (585 unit + 186 integration), 7 Playwright E2E suites, 29/29 release checks on synthetic data; cut pack assembly from 1,070ms to 43.86ms p50; drafts cite hash-verified evidence or abstain.',
+      '919 tests (707 unit + 212 integration), 8 Playwright E2E tests, 29/29 release checks on synthetic data; cut pack assembly from 1,070ms to 43.86ms p50; drafts cite hash-verified evidence or abstain.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -201,7 +199,7 @@ assert eval_result.faithfulness >= 0.98`,
     ],
     stats: [
       { label: 'P50 PACK ASSEMBLY', value: '43.86ms' },
-      { label: 'AUTOMATED TESTS', value: '771 Tests' },
+      { label: 'AUTOMATED TESTS', value: '919 Tests' },
       { label: 'TENANT SECURITY', value: 'PG16 RLS' },
     ],
     link: 'https://github.com/jeevesh2515/finsentinel-case-study',
@@ -328,7 +326,7 @@ const channel = supabase.channel('duel-room-101')
     approach:
       'Engineered a lightweight pre-push Git hook scanner using 30+ regex rules and Shannon entropy to halt secret leaks, paired with 5 Ponytail anti-overengineering pruning rules and fail-closed test gates.',
     result:
-      '100% blocked credential leaks, eliminated redundant code bloat across active repos, and fail-closed test gating in <100ms execution time.',
+      'Blocks a push when a secret pattern matches or tests fail, and flags redundant code for pruning.',
     techStack: [
       'Python 3.11+',
       'Git Hooks',
@@ -377,7 +375,7 @@ if result.exit_code != 0:
       {
         name: 'Push Signed',
         detail: 'Clean verification before remote push',
-        latency: '100% Safe',
+        latency: 'Pass',
         code: `# 4. Git Push Approved
 logger.info("Verification passed: diff is lean and secure. Push permitted.")
 sys.exit(0)`,
@@ -395,7 +393,7 @@ sys.exit(0)`,
     approach:
       'Parent-child semantic chunking + Hypothetical Document Embeddings (HyDE) + self-querying metadata filters → vector + multi-hop graph retrieval → LLM-scored reranking → grounded summarization. Wrapped in FastAPI, SQLAlchemy 2.0 with auto-migrations, Redis caching, LangSmith tracing, and 3 automated evaluators.',
     result:
-      'A 47-test-covered, containerized production system with a 3D expert graph UI. Demonstrates end-to-end LLM engineering: retrieval quality (HyDE + reranker), constraint precision, hallucination guards, and observability.',
+      'A 47-test-covered, containerized system with a 3D expert graph UI. Demonstrates end-to-end LLM engineering: retrieval quality (HyDE + reranker), constraint precision, hallucination guards, and observability.',
     techStack: [
       'Next.js 16',
       'React 19',
@@ -452,13 +450,13 @@ return d3_force_layout.render(experts)`,
     tagline: 'Local-First Graph-RAG & Second Brain MCP for Obsidian Vaults',
     taglineColor: 'text-primary-container',
     description:
-      'Privacy-first knowledge management system integrating local LanceDB vector search with NetworkX Wikilink graph traversal. Exposes a Model Context Protocol (MCP) server for Claude Desktop and local Ollama inference with zero cloud egress.',
+      'Privacy-first knowledge management system integrating local LanceDB vector search with NetworkX Wikilink graph traversal. Exposes a Model Context Protocol (MCP) server for Claude Desktop and local Ollama inference.',
     problem:
       'Note-taking tools like Obsidian store rich personal knowledge in Markdown files, but standard LLM tools require transmitting sensitive personal notes to third-party cloud APIs.',
     approach:
       'Architected local-first vector indexing via LanceDB combined with dynamic NetworkX graph expansion of [[Wikilinks]] and frontmatter metadata. Implemented native Model Context Protocol (MCP) server tools allowing Claude Desktop and local Ollama instances to query notes semantically and topologically.',
     result:
-      '100% local privacy guarantee with zero cloud egress, sub-50ms local retrieval, and seamless integration as an MCP server with Claude Desktop and Ollama.',
+      'Indexing and retrieval run locally. With Ollama, notes stay on the machine; with Claude Desktop, retrieved passages are sent to Claude.',
     techStack: [
       'Python 3.11+',
       'LanceDB',
@@ -469,8 +467,8 @@ return d3_force_layout.render(experts)`,
       'Obsidian API',
     ],
     stats: [
-      { label: 'LOCAL PRIVACY', value: '100%' },
-      { label: 'CLOUD EGRESS', value: '0ms' },
+      { label: 'INDEXING', value: 'Local' },
+      { label: 'LOCAL MODEL', value: 'Ollama' },
       { label: 'SERVER SPEC', value: 'MCP Native' },
     ],
     link: 'https://github.com/jeevesh2515/cortex',
@@ -773,7 +771,7 @@ export default function ProjectsSection() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-purple via-primary-container to-neon-green">FLAGSHIP PROJECTS</span>
           </h2>
           <p className="font-body text-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto">
-            Production AI systems, low-latency streaming agents, Graph-RAG architectures, and open-source developer tooling.{' '}
+            AI systems, voice agents, Graph-RAG architectures, and open-source developer tooling.{' '}
             <a
               href="https://github.com/jeevesh2515?tab=repositories&sort=updated"
               target="_blank"
@@ -787,7 +785,7 @@ export default function ProjectsSection() {
 
         {/* Section Title */}
         <div className="reveal-up flex items-center justify-end gap-4 mb-8">
-          <span className="font-display text-lg text-on-surface uppercase tracking-wider">PRODUCTION ARCHITECTURES</span>
+          <span className="font-display text-lg text-on-surface uppercase tracking-wider">FEATURED ARCHITECTURES</span>
           <Terminal size={20} className="text-cyber-purple" />
         </div>
 
@@ -869,7 +867,7 @@ export default function ProjectsSection() {
                             {project.approach}
                           </div>
                           <div>
-                            <span className="font-label text-[10px] text-neon-green tracking-widest uppercase block mb-1 font-bold">Production Outcome</span>
+                            <span className="font-label text-[10px] text-neon-green tracking-widest uppercase block mb-1 font-bold">Outcome</span>
                             {project.result}
                           </div>
                         </div>
@@ -990,12 +988,12 @@ export default function ProjectsSection() {
                     <div className="border-t border-surface-variant pt-3 space-y-1 mt-3">
                       <div className="flex justify-between items-center text-[10px]">
                         <span className="text-outline uppercase tracking-wider flex items-center gap-1">
-                          <CheckCircle2 size={11} className="text-neon-green" /> INTEGRITY
+                          <CheckCircle2 size={11} className="text-neon-green" /> STATUS
                         </span>
-                        <span className="text-neon-green font-bold">100% VERIFIED</span>
+                        <span className="text-neon-green font-bold">{project.status}</span>
                       </div>
                       <div className="flex justify-between items-center text-[10px]">
-                        <span className="text-outline uppercase tracking-wider">LATENCY TIER</span>
+                        <span className="text-outline uppercase tracking-wider">{project.stats[0]?.label}</span>
                         <span className="text-primary font-bold">{project.stats[0]?.value}</span>
                       </div>
                     </div>

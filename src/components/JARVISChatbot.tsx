@@ -9,16 +9,16 @@ import type { ChatMessage } from '@/types';
 
 const BOT_RESPONSES: Record<string, string> = {
   who: 'Jeevesh Singale is an AI Engineer based in Nottingham, UK (open to relocate / London / Remote UK). He has 3.5 years of Python experience across machine learning, data engineering, and production software, focused on owning Generative AI applications and agents end to end. He built three agentic systems with live demos: guardrailed healthcare RAG, real-time voice AI, and an AML investigation assistant with human sign-off. MSc from University of Nottingham.',
-  what: 'Jeevesh specializes in Stateful Multi-Agent Workflows (LangGraph), Sub-Second Streaming Voice AI (Amazon Connect, Lex V2, Groq Llama 3.3, Polly), Evidence-Backed AML Investigation (PostgreSQL 16 RLS), Guardrailed Clinical RAG (0.98 Faithfulness, 250+ tests), and Deterministic Evaluation & CI Safety Gates (Ragas, LangSmith, Pytest).',
-  skills: 'Core Stack: LangGraph, LangChain, AI Agents, Multi-Agent Orchestration, Tool Calling, Structured Outputs, MCP, Groq, Cohere, OpenAI API, Hybrid Retrieval (Dense + BM25), ChromaDB, Pinecone, LanceDB, Amazon Connect, Lex V2, Polly, WebSockets, Silero VAD, Deepgram Nova-2, Ragas, LangSmith, Python (FastAPI, asyncio), PostgreSQL 16 (RLS), TypeScript, React 19, Next.js 16, Pytest (1,980+ tests), Docker, Kubernetes, Terraform, Databricks, Apache Spark, XGBoost, LSTM.',
+  what: 'Jeevesh specializes in Stateful Multi-Agent Workflows (LangGraph), Turn-Based Voice AI (Amazon Connect, Lex V2, Groq Llama 3.3, Polly), Evidence-Backed AML Investigation (PostgreSQL 16 RLS), Guardrailed Clinical RAG (55 golden cases, 250+ tests), and Deterministic Evaluation & CI Safety Gates (Ragas, LangSmith, Pytest).',
+  skills: 'Core Stack: LangGraph, LangChain, AI Agents, Multi-Agent Orchestration, Tool Calling, Structured Outputs, MCP, Groq, Cohere, OpenAI API, Hybrid Retrieval (Dense + BM25), ChromaDB, Pinecone, LanceDB, Amazon Connect, Lex V2, Polly, WebSockets, Silero VAD, Deepgram Nova-2, Ragas, LangSmith, Python (FastAPI, asyncio), PostgreSQL 16 (RLS), TypeScript, React 19, Next.js 16, Pytest (2,100+ tests), Docker, Kubernetes, Terraform, Databricks, Apache Spark, XGBoost, LSTM.',
   experience: 'Current: AI-First Software Engineer and Data Analyst at Risidio (London) — automated ETL pipelines halving reporting time, ERC-4337 Web3 revenue dashboard settling on-chain in <4s, and internal LLM enablement material. Previous: Web Data Analyst at Javish Jewellery (Mumbai) — Databricks/Spark ETL cutting reporting by 50%. Data Science Apprentice at Global EduTech (Pune) — 5+ XGBoost/LSTM models on 1M+ records reaching 96% accuracy.',
-  projects: 'Flagship Shipped Systems:\n1. 🎙️ VoxFlow Voice Agent (Amazon Connect & Lex V2, 963 tests)\n2. 🏥 Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ tests, deterministic MCP calculators)\n3. 🛡️ FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS, human sign-off)\n4. 🎮 World War B: Bugfront (Style-Ranked 3D Browser FPS in Three.js & Rapier WASM, 60 FPS)\n5. 🔒 Pre-Push-Verify (Autonomous Security & Anti-Slop Firewall for AI Coding Agents)\n6. 🔍 ExpertIQ Copilot (6-Node LangGraph Hybrid RAG Platform with 3D D3 Graph)\n7. 🧠 Cortex (Local-First LanceDB + NetworkX Graph-RAG Obsidian Second Brain MCP)\n8. 🛡️ README Guardian (Zero-Dependency AST Markdown Linter on PyPI & npm)\n9. 🎬 Shorty (Autonomous AI YouTube Shorts Generator via FFmpeg)\n10. 🗺️ AI Engineering Roadmap (2,500+ Curated Resources, 8-Stage Interactive Track on React 19)',
-  voxflow: '🎙️ VoxFlow Voice Agent is an ultra-low latency conversational voice agent for inbound and outbound operations calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI. Automated PO, stock, and scheduling workflows with zero-invention grounding; 963 backend tests, 100% security compliance across 30 voice scenarios, zero cross-tenant leaks with 3-tier RBAC. Live demo: voxflow.cc | Case study: github.com/jeevesh2515/voxflow-voice-agent-case-study',
-  clinical: '🏥 Clinical Evidence RAG Agent is a zero-hallucination workflow assistant for chronic hypertension care with stateful LangGraph safety routing, hybrid Cohere + BM25 retrieval, 27 OKF concepts, and deterministic medical MCP calculators (eGFR, MAP, pulse pressure, BMI). 250+ automated tests, 0.98 Faithfulness (+21% vs GPT-4o), 0.95 context recall. Live demo: clinical-workflows.vercel.app | GitHub: github.com/jeevesh2515/clinical-rag-agent',
-  finsentinel: '🛡️ FinSentinel is an evidence-backed AML investigation assistant prototype. Built with a 5-node LangGraph workflow on Python, FastAPI, and PostgreSQL 16 row-level security. Fixed an O(n²) retrieval defect cutting evidence pack assembly from 1,070ms to 43.86ms p50 (CI benchmark locked: p95 < 60ms). 771 tests (585 unit + 186 integration), 7 Playwright E2E suites. Showcase: finsentinel-chi.vercel.app | Case study: github.com/jeevesh2515/finsentinel-case-study',
+  projects: 'Flagship Shipped Systems:\n1. 🎙️ VoxFlow Voice Agent (Amazon Connect & Lex V2, 963 tests)\n2. 🏥 Clinical Evidence RAG Agent (55 golden cases, 250+ tests, deterministic calculators)\n3. 🛡️ FinSentinel AML Engine (43.86ms p50 assembly, 919 tests, PG16 RLS, human sign-off)\n4. 🎮 World War B: Bugfront (Style-Ranked 3D Browser FPS in Three.js & Rapier WASM, 60 FPS)\n5. 🔒 Pre-Push-Verify (Autonomous Security & Anti-Slop Firewall for AI Coding Agents)\n6. 🔍 ExpertIQ Copilot (6-Node LangGraph Hybrid RAG Platform with 3D D3 Graph)\n7. 🧠 Cortex (Local-First LanceDB + NetworkX Graph-RAG Obsidian Second Brain MCP)\n8. 🛡️ README Guardian (Zero-Dependency AST Markdown Linter on PyPI & npm)\n9. 🎬 Shorty (Autonomous AI YouTube Shorts Generator via FFmpeg)\n10. 🗺️ AI Engineering Roadmap (2,500+ Curated Resources, 8-Stage Interactive Track on React 19)',
+  voxflow: '🎙️ VoxFlow Voice Agent is a turn-based conversational voice agent for inbound and outbound operations calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI. Automated PO, stock, and scheduling workflows with zero-invention grounding; 963 backend tests, 40/40 synthetic voice scenarios passed in a private run, tenant isolation with 3-tier RBAC. Live demo: voxflow.cc | Case study: github.com/jeevesh2515/voxflow-voice-agent-case-study',
+  clinical: '🏥 Clinical Evidence RAG Agent is a prototype workflow assistant for chronic hypertension care with stateful LangGraph safety routing, hybrid Cohere + BM25 retrieval, 27 OKF concepts, and deterministic medical calculators (eGFR, MAP, pulse pressure, BMI). 250+ automated tests and 55 golden evaluation cases. Not for patient care. Live demo: clinical-workflows.vercel.app | GitHub: github.com/jeevesh2515/clinical-rag-agent',
+  finsentinel: '🛡️ FinSentinel is an evidence-backed AML investigation assistant prototype. Built with a 5-node LangGraph workflow on Python, FastAPI, and PostgreSQL 16 row-level security. Fixed an O(n²) retrieval defect cutting evidence pack assembly from 1,070ms to 43.86ms p50 (CI benchmark locked: p95 < 60ms). 919 tests (707 unit + 212 integration), 8 Playwright E2E tests. Showcase: finsentinel-chi.vercel.app | Case study: github.com/jeevesh2515/finsentinel-case-study',
   wwb: '🎮 World War B: Bugfront is a high-octane 3D browser FPS built with Three.js and Rapier physics compiled to WebAssembly (sub-22MB asset bundle). Features 8 escalating waves, The Warden boss, 7 DMC-style combat style ranks (D → FRONTBREAKER), and Supabase Realtime 1v1 duel room. Play live: jeevesh2515.github.io/WWB/ | GitHub: github.com/jeevesh2515/WWB',
   security: '🔒 Pre-Push-Verify is an autonomous pre-push security firewall for AI coding agents. Uses 30+ regex rules and Shannon entropy to halt credential leaks, enforces 5 Ponytail anti-bloat pruning actions (delete, stdlib, native, yagni, shrink), and runs local test gates before pushing. GitHub: github.com/jeevesh2515/pre-push-verify',
-  cortex: '🧠 Cortex is a local-first Graph-RAG and Second Brain MCP server for Obsidian vaults using LanceDB vector search and NetworkX Wikilink graph traversal with 100% privacy and zero cloud egress. GitHub: github.com/jeevesh2515/cortex',
+  cortex: '🧠 Cortex is a local-first Graph-RAG and Second Brain MCP server for Obsidian vaults using LanceDB vector search and NetworkX Wikilink graph traversal with local indexing and retrieval. GitHub: github.com/jeevesh2515/cortex',
   education: 'MSc Information Systems & Operations Management, University of Nottingham (2023-2024; dissertation: benchmarked RF, XGBoost & LSTM on 1M+ records, 96% accuracy). BEng Information Technology, Mumbai University (2019-2023, GPA 9.2/10, published mobile health research). Certifications: Associate AI Engineer (DataCamp 2026), RAG & Advanced Retrieval (DeepLearning.AI 2026), Docker & Kubernetes (DataCamp 2026), Databricks GenAI (2025).',
   contact: 'Email: jeevesh2515@gmail.com | Phone: +44 7436 357330 | LinkedIn: linkedin.com/in/jeevesh-singale07 | GitHub: github.com/jeevesh2515 | Location: Nottingham, UK (Open to relocate / London / Remote UK, UK Graduate visa / Seeking Sponsorship).',
   help: 'Available commands: /matrix (Matrix rain), /arc (Arc reactor pulse), /glitch (Screen glitch), /particles (Particle burst), /system-check (Diagnostics), /analytics (Telemetry), /optimize (Toggle overdrive), /scan (Security scan). Or ask me about VoxFlow, Clinical RAG, FinSentinel, World War B, Cortex, or Jeevesh\'s background!',
@@ -28,7 +28,7 @@ const BOT_RESPONSES: Record<string, string> = {
 const SYSTEM_STATS = [
   'CPU: 38% | MEM: 16GB/32GB | NET: OK',
   'MODULES_LOADED: [VOICE_AI, FIN_SENTINEL_AML, CLINICAL_RAG, LANGGRAPH_AGENTS, RAGAS_EVALS]',
-  'STATUS: OPTIMAL — 1,980+ TESTS PASSING ACROSS SHIPPED SYSTEMS',
+  'STATUS: OPTIMAL — 2,100+ TESTS PASSING ACROSS SHIPPED SYSTEMS',
   'LATENCY: 566ms VOICE SERVER TURN (LAB, n=5) / 43.86ms AML',
 ];
 
@@ -136,8 +136,7 @@ export default function JARVISChatbot() {
       case '/analytics':
         addMessage('Fetching telemetry data...', 'gold', false);
         setTimeout(() => {
-          addMessage('  VISITORS: 1,842 | ENGAGEMENT: 96% | AVG_SESSION: 3m 48s', 'cyan', false);
-          addMessage('  TOP_REFERRER: github.com / linkedin.com | REPOS_SHIPPED: 7 Flagship', 'cyan', false);
+          addMessage('  REPOS_SHIPPED: 7 Flagship', 'cyan', false);
         }, 600);
         return;
 
@@ -158,10 +157,8 @@ export default function JARVISChatbot() {
         addMessage('Initiating security scan...', 'cyan', false);
         const threats = [
           'No anomalies detected.',
-          'Safety Evaluators: ACTIVE (0.98 Faithfulness)',
-          'MCP Server: LOCAL_ISOLATED (0ms Egress)',
+          'Clinical RAG: 55 golden evaluation cases',
           'Voice Pipeline: 566ms lab server turn (mock, n=5)',
-          'Threat Level: ZERO',
         ];
         threats.forEach((t, i) => {
           setTimeout(() => addMessage(`  [PASS] ${t}`, 'green', false), (i + 1) * 300);
