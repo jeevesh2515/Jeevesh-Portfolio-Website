@@ -26,7 +26,7 @@ const HIGHLIGHT_TERMS: Record<string, string> = {
 
 const SPECIALIZATIONS = [
   { label: 'STATEFUL AGENTS & LANGGRAPH (DAGs)', color: 'border-secondary-container/30 text-secondary-container' },
-  { label: 'VOICE AI & TELEPHONY (<380ms)', color: 'border-neon-green/30 text-neon-green' },
+  { label: 'VOICE AI & TELEPHONY', color: 'border-neon-green/30 text-neon-green' },
   { label: 'GUARDRAILED HEALTHCARE & AML RAG', color: 'border-primary/30 text-primary' },
   { label: 'SAFETY EVALS & CI GATES (RAGAS)', color: 'border-cyber-purple/30 text-cyber-purple' },
 ];
@@ -142,7 +142,7 @@ export default function AboutSection() {
                   <HighlightText text="AI Engineer with 3.5 years of Python across machine learning, data engineering, and production software, focused on owning Generative AI applications and agents end to end. Built three agentic systems with live demos, including a guardrailed healthcare RAG agent, a real-time voice agent with tool-calling workflow automation, and an AML investigation agent with human sign-off." />
                 </p>
                 <p>
-                  <HighlightText text="Experienced with retrieval, evaluation harnesses (Ragas, LangSmith), zero-invention grounding, refusal paths, audit trails, and regression benchmark gates. Creator of flagship architectures: VoxFlow Voice Agent (telephony pipeline with 963 backend tests and <380ms turnaround), Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ automated tests, deterministic MCP calculators), FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS), World War B (3D FPS with Rapier WASM physics), and Pre-Push-Verify (pre-push security firewall)." />
+                  <HighlightText text="Experienced with retrieval, evaluation harnesses (Ragas, LangSmith), zero-invention grounding, refusal paths, audit trails, and regression benchmark gates. Creator of flagship architectures: VoxFlow Voice Agent (telephony pipeline with 963 backend tests), Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ automated tests, deterministic MCP calculators), FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS), World War B (3D FPS with Rapier WASM physics), and Pre-Push-Verify (pre-push security firewall)." />
                 </p>
                 <p>
                   <HighlightText text="MSc Information Systems and Operations Management (University of Nottingham) and BEng Information Technology (Mumbai University, GPA 9.2/10). Currently AI-First Software Engineer and Data Analyst at Risidio (London). Nottingham, UK based — open to relocate and seeking sponsorship for AI engineering roles across the UK." />

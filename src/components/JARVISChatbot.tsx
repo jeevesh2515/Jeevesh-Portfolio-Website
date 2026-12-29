@@ -12,7 +12,7 @@ const BOT_RESPONSES: Record<string, string> = {
   what: 'Jeevesh specializes in Stateful Multi-Agent Workflows (LangGraph), Sub-Second Streaming Voice AI (Amazon Connect, Lex V2, Groq Llama 3.3, Polly), Evidence-Backed AML Investigation (PostgreSQL 16 RLS), Guardrailed Clinical RAG (0.98 Faithfulness, 250+ tests), and Deterministic Evaluation & CI Safety Gates (Ragas, LangSmith, Pytest).',
   skills: 'Core Stack: LangGraph, LangChain, AI Agents, Multi-Agent Orchestration, Tool Calling, Structured Outputs, MCP, Groq, Cohere, OpenAI API, Hybrid Retrieval (Dense + BM25), ChromaDB, Pinecone, LanceDB, Amazon Connect, Lex V2, Polly, WebSockets, Silero VAD, Deepgram Nova-2, Ragas, LangSmith, Python (FastAPI, asyncio), PostgreSQL 16 (RLS), TypeScript, React 19, Next.js 16, Pytest (1,980+ tests), Docker, Kubernetes, Terraform, Databricks, Apache Spark, XGBoost, LSTM.',
   experience: 'Current: AI-First Software Engineer and Data Analyst at Risidio (London) — automated ETL pipelines halving reporting time, ERC-4337 Web3 revenue dashboard settling on-chain in <4s, and internal LLM enablement material. Previous: Web Data Analyst at Javish Jewellery (Mumbai) — Databricks/Spark ETL cutting reporting by 50%. Data Science Apprentice at Global EduTech (Pune) — 5+ XGBoost/LSTM models on 1M+ records reaching 96% accuracy.',
-  projects: 'Flagship Shipped Systems:\n1. 🎙️ VoxFlow Voice Agent (<380ms Glass-to-Glass, Amazon Connect & Lex V2, 963 tests)\n2. 🏥 Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ tests, deterministic MCP calculators)\n3. 🛡️ FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS, human sign-off)\n4. 🎮 World War B: Bugfront (Style-Ranked 3D Browser FPS in Three.js & Rapier WASM, 60 FPS)\n5. 🔒 Pre-Push-Verify (Autonomous Security & Anti-Slop Firewall for AI Coding Agents)\n6. 🔍 ExpertIQ Copilot (6-Node LangGraph Hybrid RAG Platform with 3D D3 Graph)\n7. 🧠 Cortex (Local-First LanceDB + NetworkX Graph-RAG Obsidian Second Brain MCP)\n8. 🛡️ README Guardian (Zero-Dependency AST Markdown Linter on PyPI & npm)\n9. 🎬 Shorty (Autonomous AI YouTube Shorts Generator via FFmpeg)\n10. 🗺️ AI Engineering Roadmap (2,500+ Curated Resources, 8-Stage Interactive Track on React 19)',
+  projects: 'Flagship Shipped Systems:\n1. 🎙️ VoxFlow Voice Agent (Amazon Connect & Lex V2, 963 tests)\n2. 🏥 Clinical Evidence RAG Agent (0.98 Faithfulness, 250+ tests, deterministic MCP calculators)\n3. 🛡️ FinSentinel AML Engine (43.86ms p50 assembly, 771 tests, PG16 RLS, human sign-off)\n4. 🎮 World War B: Bugfront (Style-Ranked 3D Browser FPS in Three.js & Rapier WASM, 60 FPS)\n5. 🔒 Pre-Push-Verify (Autonomous Security & Anti-Slop Firewall for AI Coding Agents)\n6. 🔍 ExpertIQ Copilot (6-Node LangGraph Hybrid RAG Platform with 3D D3 Graph)\n7. 🧠 Cortex (Local-First LanceDB + NetworkX Graph-RAG Obsidian Second Brain MCP)\n8. 🛡️ README Guardian (Zero-Dependency AST Markdown Linter on PyPI & npm)\n9. 🎬 Shorty (Autonomous AI YouTube Shorts Generator via FFmpeg)\n10. 🗺️ AI Engineering Roadmap (2,500+ Curated Resources, 8-Stage Interactive Track on React 19)',
   voxflow: '🎙️ VoxFlow Voice Agent is an ultra-low latency conversational voice agent for inbound and outbound operations calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI. Automated PO, stock, and scheduling workflows with zero-invention grounding; 963 backend tests, 100% security compliance across 30 voice scenarios, zero cross-tenant leaks with 3-tier RBAC. Live demo: voxflow.cc | Case study: github.com/jeevesh2515/voxflow-voice-agent-case-study',
   clinical: '🏥 Clinical Evidence RAG Agent is a zero-hallucination workflow assistant for chronic hypertension care with stateful LangGraph safety routing, hybrid Cohere + BM25 retrieval, 27 OKF concepts, and deterministic medical MCP calculators (eGFR, MAP, pulse pressure, BMI). 250+ automated tests, 0.98 Faithfulness (+21% vs GPT-4o), 0.95 context recall. Live demo: clinical-workflows.vercel.app | GitHub: github.com/jeevesh2515/clinical-rag-agent',
   finsentinel: '🛡️ FinSentinel is an evidence-backed AML investigation assistant prototype. Built with a 5-node LangGraph workflow on Python, FastAPI, and PostgreSQL 16 row-level security. Fixed an O(n²) retrieval defect cutting evidence pack assembly from 1,070ms to 43.86ms p50 (CI benchmark locked: p95 < 60ms). 771 tests (585 unit + 186 integration), 7 Playwright E2E suites. Showcase: finsentinel-chi.vercel.app | Case study: github.com/jeevesh2515/finsentinel-case-study',
@@ -29,7 +29,7 @@ const SYSTEM_STATS = [
   'CPU: 38% | MEM: 16GB/32GB | NET: OK',
   'MODULES_LOADED: [VOICE_AI, FIN_SENTINEL_AML, CLINICAL_RAG, LANGGRAPH_AGENTS, RAGAS_EVALS]',
   'STATUS: OPTIMAL — 1,980+ TESTS PASSING ACROSS SHIPPED SYSTEMS',
-  'UPTIME: 99.9% | LATENCY: <380ms VOICE / 43.86ms AML',
+  'LATENCY: 566ms VOICE SERVER TURN (LAB, n=5) / 43.86ms AML',
 ];
 
 export default function JARVISChatbot() {
@@ -160,7 +160,7 @@ export default function JARVISChatbot() {
           'No anomalies detected.',
           'Safety Evaluators: ACTIVE (0.98 Faithfulness)',
           'MCP Server: LOCAL_ISOLATED (0ms Egress)',
-          'Voice Pipeline: <380ms Latency',
+          'Voice Pipeline: 566ms lab server turn (mock, n=5)',
           'Threat Level: ZERO',
         ];
         threats.forEach((t, i) => {

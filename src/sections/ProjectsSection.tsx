@@ -37,7 +37,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     name: 'VoxFlow Voice Agent',
-    tagline: 'Supervised-Pilot Voice Agent for Operations Workflows (<380ms Glass-to-Glass)',
+    tagline: 'Supervised-Pilot Voice Agent for Operations Workflows',
     taglineColor: 'text-secondary-container',
     description:
       'Conversational voice agent for inbound and outbound calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI, integrated with Postgres, Stripe, and a Next.js dashboard.',
@@ -61,7 +61,7 @@ const PROJECTS: Project[] = [
     ],
     stats: [
       { label: 'BACKEND TESTS', value: '963 Passing' },
-      { label: 'GLASS-TO-GLASS', value: '<380ms' },
+      { label: 'LAB SERVER TURN', value: '566ms p50 (mock, n=5)' },
       { label: 'TOOL SECURITY', value: '100% (22 Tools)' },
     ],
     link: 'https://github.com/jeevesh2515/voxflow-voice-agent-case-study',
@@ -74,7 +74,7 @@ const PROJECTS: Project[] = [
       {
         name: 'Telephony Bridge',
         detail: 'Amazon Connect + Lex V2 eu-west-2 bridge',
-        latency: '<10ms',
+        latency: 'en-GB',
         code: `# 1. Telephony Bridge & VAD
 event = parse_connect_contact_flow(raw_event)
 caller_session = verify_caller_did(event.caller_number)`,
@@ -82,7 +82,7 @@ caller_session = verify_caller_did(event.caller_number)`,
       {
         name: 'Auth & Routing',
         detail: 'HMAC-SHA256 Lambda & PBKDF2 PIN',
-        latency: '25ms',
+        latency: 'Enforced',
         code: `# 2. Identity & Tenant Isolation
 verify_hmac_signature(request.headers, secret=TENANT_SECRET)
 assert caller.authenticate_pin(hash_type="PBKDF2_310k")`,
@@ -90,7 +90,7 @@ assert caller.authenticate_pin(hash_type="PBKDF2_310k")`,
       {
         name: 'AgentRunner',
         detail: 'Groq Llama 3.3 70B tool calling',
-        latency: '120ms',
+        latency: '148ms lab',
         code: `# 3. AgentRunner Tool Dispatch
 turn = await runner.dispatch_tool(intent, scoped_tools=22)
 grounding_guard.verify_no_hallucinated_facts(turn)`,
@@ -98,7 +98,7 @@ grounding_guard.verify_no_hallucinated_facts(turn)`,
       {
         name: 'Grounded Audio',
         detail: 'Polly 16kHz PCM stream synthesis',
-        latency: '165ms',
+        latency: '297ms lab',
         code: `# 4. Zero-Invention Spoken Audio
 if turn.has_zero_records:
     return synthesize("I found no record for that order.")

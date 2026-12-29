@@ -6,7 +6,7 @@ const FLOATING_WORDS = [
   { text: 'LangGraph', top: '10%', delay: '0s', duration: '35s', direction: 'right', color: 'text-cyan-float' },
   { text: 'FinSentinel AML', top: '16%', delay: '2s', duration: '45s', direction: 'left', color: 'text-green-float' },
   { text: 'Amazon Connect', top: '24%', delay: '5s', duration: '40s', direction: 'right', color: 'text-amber-float' },
-  { text: '<380ms Latency', top: '19%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
+  { text: 'Amazon Lex V2', top: '19%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
   { text: 'PostgreSQL 16 RLS', top: '13%', delay: '1s', duration: '50s', direction: 'right', color: 'text-cyan-float' },
   { text: 'MCP Protocol', top: '34%', delay: '3s', duration: '38s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Groq Llama 3.3', top: '39%', delay: '0s', duration: '42s', direction: 'right', color: 'text-amber-float' },
@@ -139,7 +139,7 @@ export default function HeroSection() {
           AI Engineer with <span className="text-on-surface font-semibold">3.5 years of Python</span> across machine learning, data engineering, and production software.
           Built <span className="text-secondary-container font-semibold">three agentic systems with live demos</span>:{' '}
           a <span className="text-primary font-semibold">guardrailed healthcare RAG agent</span> (0.98 Faithfulness, 250+ tests),{' '}
-          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (&lt;380ms, 963 tests), and{' '}
+          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (963 tests), and{' '}
           an <span className="text-neon-green font-semibold">AML investigation assistant</span> with human sign-off (43.86ms p50, 771 tests).
           <span className="block mt-2 text-on-surface-variant/90 text-xs sm:text-sm">
             MSc Information Systems (Nottingham) · currently @ Risidio (London) · Nottingham, UK (Open to Relocate / Remote).
@@ -175,7 +175,7 @@ export default function HeroSection() {
         {/* Metrics */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-10 reveal-up" style={{ transitionDelay: '0.75s' }}>
           {[
-            { value: '<380ms', label: 'Voice Latency (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
+            { value: '566ms', label: 'Lab server turn, n=5 (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
             { value: '43.86ms', label: 'p50 Assembly (FinSentinel)', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
             { value: '1,980+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
             { value: '0.98', label: 'Faithfulness (Ragas Evals)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
