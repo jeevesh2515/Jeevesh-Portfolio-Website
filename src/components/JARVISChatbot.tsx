@@ -29,7 +29,7 @@ const SYSTEM_STATS = [
   'CPU: 38% | MEM: 16GB/32GB | NET: OK',
   'MODULES_LOADED: [VOICE_AI, FIN_SENTINEL_AML, CLINICAL_RAG, LANGGRAPH_AGENTS, RAGAS_EVALS]',
   'STATUS: OPTIMAL — 2,100+ TESTS PASSING ACROSS SHIPPED SYSTEMS',
-  'LATENCY: 566ms VOICE SERVER TURN (LAB, n=5) / 43.86ms AML',
+  'LATENCY: 566ms P50 VOICE SERVER TURN (MOCK LAB, n=5) / 43.86ms AML',
 ];
 
 export default function JARVISChatbot() {
@@ -158,7 +158,7 @@ export default function JARVISChatbot() {
         const threats = [
           'No anomalies detected.',
           'Clinical RAG: 55 golden evaluation cases',
-          'Voice Pipeline: 566ms lab server turn (mock, n=5)',
+          'Voice Pipeline: 566ms p50 server turn (mock lab, n=5)',
         ];
         threats.forEach((t, i) => {
           setTimeout(() => addMessage(`  [PASS] ${t}`, 'green', false), (i + 1) * 300);

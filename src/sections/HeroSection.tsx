@@ -175,7 +175,7 @@ export default function HeroSection() {
         {/* Metrics */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-10 reveal-up" style={{ transitionDelay: '0.75s' }}>
           {[
-            { value: '566ms', label: 'Lab server turn, n=5 (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
+            { value: '566ms', label: 'p50 server turn, mock lab, n=5 (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
             { value: '43.86ms', label: 'p50 Assembly (FinSentinel)', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
             { value: '2,100+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
             { value: '55', label: 'Golden eval cases (Clinical RAG)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
