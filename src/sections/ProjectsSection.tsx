@@ -74,7 +74,7 @@ const PROJECTS: Project[] = [
       {
         name: 'Telephony Bridge',
         detail: 'Amazon Connect + Lex V2 eu-west-2 bridge',
-        latency: 'en-GB',
+        latency: 'Bridge',
         code: `# 1. Telephony Bridge & VAD
 event = parse_connect_contact_flow(raw_event)
 caller_session = verify_caller_did(event.caller_number)`,
@@ -90,7 +90,7 @@ assert caller.authenticate_pin(hash_type="PBKDF2_310k")`,
       {
         name: 'AgentRunner',
         detail: 'Groq Llama 3.3 70B tool calling',
-        latency: '148ms lab',
+        latency: 'Tool calls',
         code: `# 3. AgentRunner Tool Dispatch
 turn = await runner.dispatch_tool(intent, scoped_tools=22)
 grounding_guard.verify_no_hallucinated_facts(turn)`,
@@ -98,7 +98,7 @@ grounding_guard.verify_no_hallucinated_facts(turn)`,
       {
         name: 'Grounded Audio',
         detail: 'Polly 16kHz PCM stream synthesis',
-        latency: '297ms lab',
+        latency: 'Streamed',
         code: `# 4. Zero-Invention Spoken Audio
 if turn.has_zero_records:
     return synthesize("I found no record for that order.")
