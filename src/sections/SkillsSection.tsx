@@ -53,7 +53,7 @@ const CLUSTERS = [
   {
     id: 'voice-realtime',
     title: 'VOICE & CONVERSATIONAL AI',
-    subtitle: 'Sub-Second Streaming Telephony',
+    subtitle: 'Turn-Based Telephony Pipelines',
     color: 'border-neon-green/40 shadow-[0_0_15px_rgba(57,255,20,0.1)]',
     dot: 'bg-neon-green',
     icon: <Mic size={18} />,
@@ -68,7 +68,7 @@ const CLUSTERS = [
       'PCM 16kHz Audio Queues',
       'Silero VAD',
       'Deepgram Nova-2',
-      'Zero-Lag Barge-In',
+      'Barge-In Handling',
     ],
   },
   {
@@ -107,7 +107,7 @@ const CLUSTERS = [
       'SQL / pgvector',
       'TypeScript',
       'Next.js 16 / React 19',
-      'Pytest (1,980+ Tests)',
+      'Pytest (2,100+ Tests)',
       'REST APIs',
       'JWT / 3-Tier RBAC',
     ],
@@ -390,7 +390,7 @@ export default function SkillsSection() {
             SKILL <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-cyber-purple to-neon-green">MATRIX</span>
           </h2>
           <p className="font-body text-body-md text-on-surface-variant mt-3">
-            Six specialized engineering domains. One cohesive production system.
+            Six specialized engineering domains. One cohesive system.
           </p>
         </div>
 

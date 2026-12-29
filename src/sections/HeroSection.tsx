@@ -6,16 +6,16 @@ const FLOATING_WORDS = [
   { text: 'LangGraph', top: '10%', delay: '0s', duration: '35s', direction: 'right', color: 'text-cyan-float' },
   { text: 'FinSentinel AML', top: '16%', delay: '2s', duration: '45s', direction: 'left', color: 'text-green-float' },
   { text: 'Amazon Connect', top: '24%', delay: '5s', duration: '40s', direction: 'right', color: 'text-amber-float' },
-  { text: '<380ms Latency', top: '19%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
+  { text: 'Amazon Lex V2', top: '19%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
   { text: 'PostgreSQL 16 RLS', top: '13%', delay: '1s', duration: '50s', direction: 'right', color: 'text-cyan-float' },
   { text: 'MCP Protocol', top: '34%', delay: '3s', duration: '38s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Groq Llama 3.3', top: '39%', delay: '0s', duration: '42s', direction: 'right', color: 'text-amber-float' },
   { text: '43.86ms p50 Assembly', top: '54%', delay: '6s', duration: '32s', direction: 'right', color: 'text-green-float' },
   { text: '963 Tests Passing', top: '48%', delay: '2s', duration: '48s', direction: 'left', color: 'text-cyan-float' },
   { text: 'World War B (WASM)', top: '64%', delay: '0s', duration: '55s', direction: 'right', color: 'text-amber-float' },
-  { text: '0.98 Faithfulness', top: '68%', delay: '4s', duration: '36s', direction: 'left', color: 'text-green-float' },
+  { text: '55 Golden Cases', top: '68%', delay: '4s', duration: '36s', direction: 'left', color: 'text-green-float' },
   { text: 'Ragas & LangSmith', top: '78%', delay: '0s', duration: '40s', direction: 'right', color: 'text-cyan-float' },
-  { text: '771 Tests (AML)', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
+  { text: '919 Tests (AML)', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
   { text: 'FastAPI WebSockets', top: '88%', delay: '7s', duration: '45s', direction: 'right', color: 'text-amber-float' },
   { text: 'Zero-Invention Grounding', top: '85%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
   { text: 'Pre-Push-Verify', top: '92%', delay: '5s', duration: '50s', direction: 'right', color: 'text-green-float' },
@@ -23,7 +23,7 @@ const FLOATING_WORDS = [
   { text: 'Deterministic MCP Calc', top: '31%', delay: '1s', duration: '39s', direction: 'right', color: 'text-green-float' },
   { text: 'PBKDF2 PIN Auth', top: '43%', delay: '4s', duration: '47s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Local-First Privacy', top: '47%', delay: '2s', duration: '33s', direction: 'right', color: 'text-green-float' },
-  { text: '100% Tool Safety', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
+  { text: '22 Scoped Tools', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
   { text: 'D3 3D Force Graph', top: '72%', delay: '0s', duration: '37s', direction: 'right', color: 'text-green-float' },
   { text: 'AST Markdown Linter', top: '94%', delay: '3s', duration: '43s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Human Sign-Off Gate', top: '76%', delay: '5s', duration: '46s', direction: 'right', color: 'text-amber-float' },
@@ -138,9 +138,9 @@ export default function HeroSection() {
         >
           AI Engineer with <span className="text-on-surface font-semibold">3.5 years of Python</span> across machine learning, data engineering, and production software.
           Built <span className="text-secondary-container font-semibold">three agentic systems with live demos</span>:{' '}
-          a <span className="text-primary font-semibold">guardrailed healthcare RAG agent</span> (0.98 Faithfulness, 250+ tests),{' '}
-          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (&lt;380ms, 963 tests), and{' '}
-          an <span className="text-neon-green font-semibold">AML investigation assistant</span> with human sign-off (43.86ms p50, 771 tests).
+          a <span className="text-primary font-semibold">guardrailed healthcare RAG agent</span> (55 golden cases, 250+ tests),{' '}
+          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (963 tests), and{' '}
+          an <span className="text-neon-green font-semibold">AML investigation assistant</span> with human sign-off (43.86ms p50, 919 tests).
           <span className="block mt-2 text-on-surface-variant/90 text-xs sm:text-sm">
             MSc Information Systems (Nottingham) · currently @ Risidio (London) · Nottingham, UK (Open to Relocate / Remote).
           </span>
@@ -175,10 +175,10 @@ export default function HeroSection() {
         {/* Metrics */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-10 reveal-up" style={{ transitionDelay: '0.75s' }}>
           {[
-            { value: '<380ms', label: 'Voice Latency (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
+            { value: '566ms', label: 'p50 server turn, mock lab, n=5 (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
             { value: '43.86ms', label: 'p50 Assembly (FinSentinel)', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
-            { value: '1,980+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
-            { value: '0.98', label: 'Faithfulness (Ragas Evals)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
+            { value: '2,100+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
+            { value: '55', label: 'Golden eval cases (Clinical RAG)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
           ].map((m, i) => (
             <div key={i} className={`glass-panel px-4 py-2.5 md:px-6 md:py-3 rounded-md flex items-center gap-3 border transition-colors ${m.color}`}>
               <span className="font-terminal text-primary text-lg sm:text-xl font-bold">{m.value}</span>
