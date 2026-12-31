@@ -29,6 +29,17 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    // React replaces the prerendered target on cross-page fragment navigation.
+    const hash = location.hash;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        if (target.isConnected && location.hash === hash) {
+          target.scrollIntoView({ behavior: 'instant' });
+        }
+      }));
+    }
+
     const sections = NAV_LINKS.map((l) => l.href.slice(1));
     const activeSections = new Map<string, boolean>();
 

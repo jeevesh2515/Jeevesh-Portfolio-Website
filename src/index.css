@@ -26,10 +26,6 @@
     --ring: 42 100% 50%;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     background-color: #131315;
     color: #e5e1e4;
