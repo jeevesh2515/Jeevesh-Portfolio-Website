@@ -28,7 +28,7 @@ interface Project {
   link: string;
   demo?: string;
   dateRange: string;
-  status?: 'PILOT' | 'PROTOTYPE' | 'SHIPPED';
+  status?: 'PRE-PILOT' | 'PROTOTYPE' | 'SHIPPED';
   featured?: boolean;
   community?: boolean;
   language: string;
@@ -65,7 +65,7 @@ const PROJECTS: Project[] = [
     link: 'https://github.com/jeevesh2515/voxflow-voice-agent-case-study',
     demo: 'https://www.voxflow.cc/',
     dateRange: 'JUL — DEC 2026',
-    status: 'PILOT',
+    status: 'PRE-PILOT',
     featured: true,
     language: 'Python',
     steps: [
@@ -90,7 +90,7 @@ assert caller.authenticate_pin(hash_type="PBKDF2_310k")`,
         detail: 'Groq Llama 3.3 70B tool calling',
         latency: 'Tool calls',
         code: `# 3. AgentRunner Tool Dispatch
-turn = await runner.dispatch_tool(intent, scoped_tools=22)
+turn = await runner.dispatch_tool(intent, scoped_tools=caller.tools)
 grounding_guard.verify_no_hallucinated_facts(turn)`,
       },
       {
@@ -117,7 +117,7 @@ stream_pcm_to_telephony(turn.audio_stream)`,
       'Python 3.12',
       'FastAPI',
       'LangGraph',
-      'Cohere Embed v3',
+      'Cohere Embed v4',
       'BM25',
       'Model Context Protocol (MCP)',
       'LangSmith',
@@ -158,14 +158,14 @@ reranked = cohere.rerank(docs, top_k=3)`,
         detail: 'eGFR, MAP, and BMI calculators',
         latency: 'Deterministic',
         code: `# 3. Deterministic Clinical Calculators
-egfr = 141 * (ratio ** alpha) * (0.993 ** age) * sex_factor`,
+result = calculator.run(validated_inputs)`,
       },
       {
         name: 'Golden-Case Evaluation',
         detail: '55-case golden evaluation set',
-        latency: 'Pass',
-        code: `# 4. Golden-Case Evaluation (55 cases)
-metrics = compute_dataset_metrics(responses, dataset)`,
+        latency: 'Classifier',
+        code: `# 4. Classifier-only evaluation
+results = [classify(q) for q in dataset]`,
       },
     ],
   },
@@ -914,6 +914,15 @@ export default function ProjectsSection() {
                     {/* Links + Date */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant/30">
                       <div className="flex flex-wrap items-center gap-4">
+                        {project.id && (
+                          <a
+                            href={`/case-studies/${project.id}/`}
+                            className="font-label text-label-mono text-primary underline underline-offset-4"
+                            aria-label={`Read the ${project.name} case study`}
+                          >
+                            Read case study →
+                          </a>
+                        )}
                         <a
                           href={project.link}
                           target="_blank"
@@ -921,7 +930,7 @@ export default function ProjectsSection() {
                           className="inline-flex items-center gap-2 font-label text-label-mono text-primary-container hover:text-primary transition-colors btn-border-draw pb-1"
                           aria-label={`View ${project.name} repository on GitHub`}
                         >
-                          <Github size={14} /> {project.link.endsWith('case-study') ? 'Case study' : 'Repository'} <ExternalLink size={12} />
+                          <Github size={14} /> GitHub <ExternalLink size={12} />
                         </a>
                         {project.demo && (
                           <a

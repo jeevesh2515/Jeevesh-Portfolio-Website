@@ -22,7 +22,7 @@ const FLOATING_WORDS = [
   { text: 'Deterministic MCP Calc', top: '31%', delay: '1s', duration: '39s', direction: 'right', color: 'text-green-float' },
   { text: 'PBKDF2 PIN Auth', top: '43%', delay: '4s', duration: '47s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Local-First Privacy', top: '47%', delay: '2s', duration: '33s', direction: 'right', color: 'text-green-float' },
-  { text: '22 Scoped Tools', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
+  { text: 'Caller-scoped Tools', top: '60%', delay: '6s', duration: '41s', direction: 'left', color: 'text-amber-float' },
   { text: 'D3 3D Force Graph', top: '72%', delay: '0s', duration: '37s', direction: 'right', color: 'text-green-float' },
   { text: 'AST Markdown Linter', top: '94%', delay: '3s', duration: '43s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Human Sign-Off Gate', top: '76%', delay: '5s', duration: '46s', direction: 'right', color: 'text-amber-float' },
@@ -130,9 +130,9 @@ export default function HeroSection() {
 
         <p className="font-body text-lg sm:text-xl text-on-surface max-w-2xl mb-8 sm:mb-10 leading-relaxed">
           I build AI tools people can check.{' '}
-          <a className="text-secondary-container underline underline-offset-4" href="#voxflow">VoxFlow</a> verifies callers before sharing order details.{' '}
-          <a className="text-primary underline underline-offset-4" href="#clinical-rag">Clinical RAG</a> cites guidelines.{' '}
-          <a className="text-neon-green underline underline-offset-4" href="#finsentinel">FinSentinel</a> links each draft finding to transaction evidence.
+          <a className="text-secondary-container underline underline-offset-4" href="/case-studies/voxflow/">VoxFlow</a> verifies callers before sharing order details.{' '}
+          <a className="text-primary underline underline-offset-4" href="/case-studies/clinical-rag/">Clinical RAG</a> cites guidelines.{' '}
+          <a className="text-neon-green underline underline-offset-4" href="/case-studies/finsentinel/">FinSentinel</a> links each draft finding to transaction evidence.
         </p>
 
         {/* Status Grid */}

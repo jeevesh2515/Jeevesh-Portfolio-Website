@@ -41,7 +41,7 @@ A fixed-viewport Iron Man Mark I style procedural Arc Reactor that continuously 
 
 ### 4. Prerendered portfolio
 
-The production build runs `prerender.mjs` after Vite. It writes the React page into `dist/index.html` so readers can follow the project links before JavaScript loads. Run `npm run build` and `npm run preview` to inspect this version.
+The production build runs `prerender.mjs` after Vite. It writes the React page into `dist/index.html` so readers can follow the project links before JavaScript loads. The same build generates standalone HTML for each entry in `src/pages/CaseStudy.tsx` and lists those URLs in the sitemap. Keep the source revision and social preview in `public/` aligned with the article. Run `npm run build` and `npm run preview` to inspect this version.
 
 ---
 
