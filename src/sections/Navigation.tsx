@@ -55,11 +55,6 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  const handleClick = (href: string) => {
-    setMobileOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300 ${
@@ -71,11 +66,8 @@ export default function Navigation() {
       <div className="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          href="#hero"
+          aria-label="Back to top"
           className="font-display text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter hover:glow-gold transition-all"
         >
           <span className="text-primary-container">&lt;</span>JS<span className="text-primary-container">/&gt;</span>
@@ -86,15 +78,15 @@ export default function Navigation() {
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1);
             return (
-              <button
+              <a
                 key={link.label}
-                onClick={() => handleClick(link.href)}
+                href={link.href}
                 className={`font-label text-label-mono transition-all duration-300 hover:text-primary hover:bg-glass-border px-3 py-1 rounded cursor-pointer ${
                   isActive ? 'text-primary border-b-2 border-primary pb-1 font-bold' : 'text-on-surface-variant'
                 }`}
               >
                 {link.label}
-              </button>
+              </a>
             );
           })}
         </div>
@@ -128,14 +120,15 @@ export default function Navigation() {
         <div className="fixed inset-0 top-16 z-40 bg-background/98 backdrop-blur-xl md:hidden">
           <div className="flex flex-col items-center justify-center h-full gap-8">
             {NAV_LINKS.map((link, i) => (
-              <button
+              <a
                 key={link.label}
-                onClick={() => handleClick(link.href)}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
                 className="font-display text-xl text-on-surface hover:text-primary transition-colors tracking-widest cursor-pointer"
                 style={{ animationDelay: `${i * 100}ms` }}
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>

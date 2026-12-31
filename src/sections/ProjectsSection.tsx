@@ -15,6 +15,7 @@ interface PipelineStep {
 }
 
 interface Project {
+  id?: string;
   name: string;
   tagline: string;
   taglineColor: string;
@@ -27,7 +28,7 @@ interface Project {
   link: string;
   demo?: string;
   dateRange: string;
-  status?: 'ONGOING' | 'SHIPPED';
+  status?: 'PILOT' | 'PROTOTYPE' | 'SHIPPED';
   featured?: boolean;
   community?: boolean;
   language: string;
@@ -36,17 +37,14 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    id: 'voxflow',
     name: 'VoxFlow Voice Agent',
-    tagline: 'Supervised-Pilot Voice Agent for Operations Workflows',
+    tagline: 'Voice AI for logistics teams',
     taglineColor: 'text-secondary-container',
-    description:
-      'Conversational voice agent for inbound and outbound calls (Amazon Connect, Lex V2, Groq-hosted LLM tool calling, Polly) on FastAPI, integrated with Postgres, Stripe, and a Next.js dashboard.',
-    problem:
-      'Standard contact center bots introduce 1.5s–3s of latency and break on user interruptions, while unconstrained LLMs hallucinate inventory and order records over telephony.',
-    approach:
-      'Amazon Connect + Lex V2 (eu-west-2) bridge → HMAC-SHA256 Lambda → FastAPI turn engine → custom AgentRunner state machine on Groq LLMs. 22 identity-scoped tools with 2FA caller verification, PBKDF2 PIN binding (310k iterations), exact-DID tenant routing, and zero-invention spoken-fact grounding guards: when a tool returns no record, the agent says so instead of guessing.',
-    result:
-      '963 backend tests passing on snapshot, 40/40 synthetic voice evaluation scenarios passed in a private run, tenant isolation with 3-tier RBAC; provisioned AWS infrastructure with Terraform.',
+    description: 'A caller asks where an order is. VoxFlow verifies their identity, checks which records they can access and reads back only what the order system returns.',
+    problem: 'A voice agent can expose another customer’s order or invent a delivery date when a lookup fails.',
+    approach: 'I connected Amazon Connect and Lex to a FastAPI service. It verifies signed requests, limits tools by caller identity and checks spoken facts against tool results.',
+    result: 'The public simulator passed 21 synthetic scenarios and 19 contract tests. These checks cover tool permissions and response behaviour. Live call quality needs separate testing.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -60,14 +58,14 @@ const PROJECTS: Project[] = [
       'Next.js 14',
     ],
     stats: [
-      { label: 'BACKEND TESTS', value: '963 Passing' },
-      { label: 'LAB SERVER TURN', value: '566ms p50 (mock, n=5)' },
-      { label: 'VOICE EVAL', value: '40/40 synthetic' },
+      { label: 'CONTRACT TESTS', value: '19 passed' },
+      { label: 'SYNTHETIC CALLS', value: '21 passed' },
+      { label: 'ACCESS', value: 'Caller-scoped' },
     ],
     link: 'https://github.com/jeevesh2515/voxflow-voice-agent-case-study',
     demo: 'https://www.voxflow.cc/',
-    dateRange: 'JUL — OCT 2026',
-    status: 'SHIPPED',
+    dateRange: 'JUL — DEC 2026',
+    status: 'PILOT',
     featured: true,
     language: 'Python',
     steps: [
@@ -107,17 +105,14 @@ stream_pcm_to_telephony(turn.audio_stream)`,
     ],
   },
   {
+    id: 'clinical-rag',
     name: 'Clinical Evidence RAG Agent',
-    tagline: 'Guardrailed Healthcare AI Agent (55 Golden Cases, 250+ Tests)',
+    tagline: 'Clinical RAG with traceable citations',
     taglineColor: 'text-primary',
-    description:
-      'FastAPI service around a stateful LangGraph agent that evaluates query context, routes each of six intents to deterministic tools such as clinical calculators and care-gap rules or hybrid RAG, and refuses recognised unsafe medical requests before any LLM call.',
-    problem:
-      'Generic AI chatbots cannot safely operate in clinical environments: standard vector RAG suffers semantic noise, unconstrained LLMs hallucinate drug dosages, ignore emergency contraindications, and provide dangerous medical advice.',
-    approach:
-      'Stateful LangGraph agent routes 6 clinical intents: a rule-based pre-retrieval filter refuses recognised diagnosis, prescribing, dosing and emergency phrasings before any LLM call; deterministic calculators (eGFR CKD-EPI, MAP, pulse pressure, BMI) handle clinical arithmetic; OKF 27-concept knowledge spine with hybrid Cohere dense + BM25 sparse search and Cohere rerank-v3.5.',
-    result:
-      'Evaluation set of 55 golden clinical cases and 250+ automated tests run in CI, with SSRF protection, SHA-256 audit manifests, and non-root Docker.',
+    description: 'An educational prototype for hypertension questions. LangGraph routes requests to calculators, guideline retrieval or a refusal before generating an answer.',
+    problem: 'A plausible answer can cite an irrelevant guideline or get a calculation wrong.',
+    approach: 'I combined keyword and vector search, reranked the evidence and checked citations. Deterministic functions handle arithmetic.',
+    result: 'The repository includes 55 evaluation questions across six datasets and 252 automated tests. The prototype has no clinical validation.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -132,13 +127,13 @@ stream_pcm_to_telephony(turn.audio_stream)`,
     ],
     stats: [
       { label: 'GOLDEN CASES', value: '55' },
-      { label: 'PASSING TESTS', value: '250+' },
+      { label: 'TESTS', value: '252' },
       { label: 'OKF CONCEPTS', value: '27' },
     ],
     link: 'https://github.com/jeevesh2515/clinical-rag-agent',
     demo: 'https://clinical-workflows.vercel.app',
-    dateRange: 'JUN — OCT 2026',
-    status: 'SHIPPED',
+    dateRange: 'JUN — DEC 2026',
+    status: 'PROTOTYPE',
     featured: true,
     language: 'Python',
     steps: [
@@ -175,17 +170,14 @@ metrics = compute_dataset_metrics(responses, dataset)`,
     ],
   },
   {
+    id: 'finsentinel',
     name: 'FinSentinel AML Engine',
-    tagline: 'Evidence-Backed AML Investigation Agent (43.86ms p50, 919 Tests)',
+    tagline: 'Fine-tuning a model for anti-money laundering reviews',
     taglineColor: 'text-neon-green',
-    description:
-      'Five-node LangGraph workflow (Python, FastAPI, PostgreSQL 16 row-level security) that assembles evidence into a reviewable case pack; drafts must cite hash-verified evidence or abstain, and only a named human reviewer can close a case.',
-    problem:
-      'AML compliance teams drown in noisy alerts and manual evidence retrieval (1,000ms+), while unconstrained LLMs hallucinate suspicious transaction findings without audit trails or cryptographic evidence.',
-    approach:
-      'Architected tenant-scoped PostgreSQL 16 RLS transaction ingestion with append-only cryptographic audit trails. Engineered a 5-node LangGraph DAG. Discovered and fixed an O(n²) retrieval defect that passed every existing test, cutting pack assembly from 1,070ms to 43.86ms p50, locked with a CI benchmark gate (p95 < 60ms).',
-    result:
-      '919 tests (707 unit + 212 integration), 8 Playwright E2E tests, 29/29 release checks on synthetic data; cut pack assembly from 1,070ms to 43.86ms p50; drafts cite hash-verified evidence or abstain.',
+    description: 'FinSentinel assembles transaction evidence for a human reviewer. I fine-tuned Ministral 3 3B with QLoRA to draft cited case summaries and abstain when evidence is missing.',
+    problem: 'A fluent summary can introduce a figure that never appeared in the case file.',
+    approach: 'I attached evidence IDs to each sentence and added a validator that rejects invented references and unsupported figures. The same validator filtered the training data.',
+    result: 'The base model passed 3 of 280 synthetic cases and the tuned model passed 279. This measures adherence to the rules. Writing quality and real-world fraud detection remain untested.',
     techStack: [
       'Python 3.12',
       'FastAPI',
@@ -198,14 +190,14 @@ metrics = compute_dataset_metrics(responses, dataset)`,
       'Tailwind CSS',
     ],
     stats: [
-      { label: 'P50 PACK ASSEMBLY', value: '43.86ms' },
-      { label: 'AUTOMATED TESTS', value: '919 Tests' },
+      { label: 'SYNTHETIC CHECKS', value: '279/280' },
+      { label: 'FINE-TUNING', value: 'QLoRA' },
       { label: 'TENANT SECURITY', value: 'PG16 RLS' },
     ],
     link: 'https://github.com/jeevesh2515/finsentinel-case-study',
     demo: 'https://finsentinel-chi.vercel.app/',
-    dateRange: 'OCT 2026',
-    status: 'SHIPPED',
+    dateRange: 'OCT — DEC 2026',
+    status: 'PROTOTYPE',
     featured: true,
     language: 'Python',
     steps: [
@@ -227,13 +219,13 @@ workflow.add_node("gather_evidence", gather_evidence_node)
 workflow.add_node("pattern_match", smurfing_detector_node)`,
       },
       {
-        name: 'O(n²) Query Fix',
-        detail: 'Benchmarked 1,070ms → 43.86ms p50',
-        latency: '43.86ms',
-        code: `# 3. O(n²) Retrieval Defect Fix
-# Pre-indexed hash map eliminates quadratic scan
-case_pack = assemble_case_pack_linear(tx_nodes)
-assert latency_ms < 60  # CI benchmark gate`,
+        name: 'Cited Draft',
+        detail: 'QLoRA fine-tuned Ministral 3 3B',
+        latency: 'Validated',
+        code: `# 3. Check the draft against the evidence
+draft = model.generate(case_pack)
+if not validator.accepts(draft, case_pack):
+    return abstain()`,
       },
       {
         name: 'Human Sign-Off',
@@ -658,7 +650,6 @@ return await ffmpeg.render({ audio, srt, fps: 60 });`,
       { label: 'INTERACTIVE UI', value: 'React 19' },
     ],
     link: 'https://github.com/jeevesh2515/AI-Engineering-roadmap',
-    demo: 'https://ai-journey-guide.vercel.app',
     dateRange: 'FEB — MAY 2026',
     status: 'SHIPPED',
     community: true,
@@ -761,14 +752,14 @@ export default function ProjectsSection() {
       <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         {/* Section Label */}
         <div className="flex items-center justify-end gap-4 mb-12 reveal-up">
-          <span className="font-terminal text-label-mono text-on-surface-variant tracking-widest uppercase">// 04 — SHIPPED SYSTEMS</span>
+          <span className="font-terminal text-label-mono text-on-surface-variant tracking-widest uppercase">// 04 — PROJECTS</span>
           <div className="w-12 h-px bg-glass-border" />
           <div className="w-2 h-2 rounded-full bg-cyber-purple led-indicator" />
         </div>
 
         <div className="text-center mb-4 reveal-up" style={{ transitionDelay: '0.1s' }}>
           <h2 className="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-purple via-primary-container to-neon-green">FLAGSHIP PROJECTS</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-purple via-primary-container to-neon-green">SELECTED PROJECTS</span>
           </h2>
           <p className="font-body text-body-md text-on-surface-variant mt-3 max-w-2xl mx-auto">
             AI systems, voice agents, Graph-RAG architectures, and open-source developer tooling.{' '}
@@ -783,9 +774,35 @@ export default function ProjectsSection() {
           </p>
         </div>
 
+        <div className="grid md:grid-cols-2 gap-5 my-8">
+          {[
+            {
+              name: 'ShowMe',
+              description: 'A visual assistant that highlights the next click on a screenshot. You can review and mask private details in your browser before uploading.',
+              site: 'https://showme-web-delta.vercel.app/',
+              action: 'Try ShowMe',
+            },
+            {
+              name: 'Pressflick',
+              description: 'A browser video editor that holds one word still as the pages around it change. Export a 1080p match cut without uploading footage.',
+              site: 'https://pressflick.vercel.app/editor.html',
+              action: 'Open editor',
+            },
+          ].map(({ name, description, site, action }) => (
+            <article key={name} className="glass-panel rounded-md p-6 flex flex-col gap-3">
+              <h3 className="font-display text-xl text-on-surface">{name}</h3>
+              <p className="font-body text-body-md text-on-surface-variant flex-1">{description}</p>
+              <div className="flex flex-wrap gap-5 font-label text-sm">
+                <a className="text-neon-green hover:underline" href={site}>{action} ↗</a>
+                <a className="text-primary-container hover:underline" href={`https://github.com/jeevesh2515/${name.toLowerCase()}`}>{name} on GitHub ↗</a>
+              </div>
+            </article>
+          ))}
+        </div>
+
         {/* Section Title */}
         <div className="reveal-up flex items-center justify-end gap-4 mb-8">
-          <span className="font-display text-lg text-on-surface uppercase tracking-wider">FEATURED ARCHITECTURES</span>
+          <span className="font-display text-lg text-on-surface uppercase tracking-wider">ENGINEERING CASE STUDIES</span>
           <Terminal size={20} className="text-cyber-purple" />
         </div>
 
@@ -797,7 +814,8 @@ export default function ProjectsSection() {
             return (
               <article
                 key={project.name}
-                className={`reveal-up glass-panel rounded-sm p-0 overflow-hidden group border relative transition-all duration-300 hover:shadow-[0_10px_40px_rgba(184,71,255,0.15)] ${
+                id={project.id}
+                className={`reveal-up scroll-mt-32 glass-panel rounded-sm p-0 overflow-hidden group border relative transition-all duration-300 hover:shadow-[0_10px_40px_rgba(184,71,255,0.15)] ${
                   project.featured
                     ? 'border-primary-container/60 shadow-[0_0_25px_rgba(184,71,255,0.12)]'
                     : 'border-outline-variant hover:border-primary-container'
@@ -807,16 +825,16 @@ export default function ProjectsSection() {
                 {/* Scanning Line */}
                 <div className="scanning-line" />
 
-                <div className="grid md:grid-cols-[1fr_360px] gap-0 relative z-20">
+                <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-0 relative z-20">
                   {/* Left Column: Project Details & Case Study */}
-                  <div className="p-6 md:p-8 flex flex-col justify-between md:pl-10">
+                  <div className="min-w-0 p-5 md:p-8 flex flex-col justify-between md:pl-10">
                     <div>
                       {/* Dedicated Project Meta Bar: Clear labels with 0% text blockage */}
                       <div className="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2.5 border-b border-glass-border/40">
                         <div className="flex items-center gap-2 flex-wrap">
                           {project.featured && (
                             <span className="font-label text-[11px] text-amber-300 bg-gradient-to-r from-amber-500/20 via-purple-500/20 to-primary-container/20 border border-amber-400/50 px-3 py-0.5 rounded-sm flex items-center gap-1.5 font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(251,191,36,0.2)]">
-                              <Star size={11} className="text-amber-300" fill="currentColor" /> FLAGSHIP ARCHITECTURE
+                              <Star size={11} className="text-amber-300" fill="currentColor" /> FEATURED
                             </span>
                           )}
 
@@ -895,7 +913,7 @@ export default function ProjectsSection() {
 
                     {/* Links + Date */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant/30">
-                      <div className="flex items-center gap-4">
+                      <div className="flex flex-wrap items-center gap-4">
                         <a
                           href={project.link}
                           target="_blank"
@@ -903,7 +921,7 @@ export default function ProjectsSection() {
                           className="inline-flex items-center gap-2 font-label text-label-mono text-primary-container hover:text-primary transition-colors btn-border-draw pb-1"
                           aria-label={`View ${project.name} repository on GitHub`}
                         >
-                          <Github size={14} /> Repository <ExternalLink size={12} />
+                          <Github size={14} /> {project.link.endsWith('case-study') ? 'Case study' : 'Repository'} <ExternalLink size={12} />
                         </a>
                         {project.demo && (
                           <a
@@ -911,9 +929,9 @@ export default function ProjectsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 font-label text-label-mono text-neon-green hover:text-neon-green/80 transition-colors btn-border-draw pb-1"
-                            aria-label={`Open live interactive demo for ${project.name}`}
+                            aria-label={`Visit the website for ${project.name}`}
                           >
-                            <Sparkles size={13} /> Live System <ExternalLink size={12} />
+                            <Sparkles size={13} /> Visit site <ExternalLink size={12} />
                           </a>
                         )}
                       </div>
@@ -937,7 +955,7 @@ export default function ProjectsSection() {
                           </span>
                         </div>
                         <div className="font-terminal text-[10px] text-neon-green flex items-center gap-1 shrink-0 ml-2">
-                          <Play size={10} className="text-neon-green animate-pulse" /> RUNTIME
+                          <Play size={10} className="text-neon-green animate-pulse" /> PSEUDOCODE
                         </div>
                       </div>
 

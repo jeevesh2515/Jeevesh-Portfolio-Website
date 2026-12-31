@@ -22,7 +22,7 @@ export default function ArcReactorPulse({ active, onComplete }: ArcReactorPulseP
 
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    let startTime = Date.now();
+    const startTime = Date.now();
 
     function draw() {
       if (!ctx || !canvas) return;

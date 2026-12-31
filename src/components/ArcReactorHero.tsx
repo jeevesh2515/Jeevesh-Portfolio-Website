@@ -15,7 +15,7 @@ export default function ArcReactorHero() {
   const velocityRef = useRef(0);
   const rotationOffsetRef = useRef(0);
   const lastScrollY = useRef(0);
-  const lastTime = useRef(performance.now());
+  const lastTime = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -55,7 +55,7 @@ export default function ArcReactorHero() {
       scrollRef.current = currentY;
       const progress = Math.min(scrollRef.current / 600, 1);
       const scale = 1 - progress * 0.72; // Shrinks to 28%
-      const opacity = 0.45 - progress * 0.35; // Fades to 10%
+      const opacity = 0.22 - progress * 0.12;
 
       canvas.style.transform = `scale(${scale})`;
       canvas.style.opacity = `${opacity}`;
@@ -287,7 +287,7 @@ export default function ArcReactorHero() {
       <canvas
         ref={canvasRef}
         className="pointer-events-none transition-transform duration-75 ease-out"
-        style={{ opacity: 0.45 }}
+        style={{ opacity: 0.22 }}
         aria-hidden="true"
       />
     </div>

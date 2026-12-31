@@ -335,3 +335,10 @@
     }
   }
 }
+
+
+/* Keep prerendered content readable until the app mounts. */
+#root[data-prerendered] :is(.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .glitch-reveal) {
+  opacity: 1;
+  transform: none;
+}

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Navigation from '@/sections/Navigation';
 import HeroSection from '@/sections/HeroSection';
 import AboutSection from '@/sections/AboutSection';
@@ -12,35 +11,13 @@ import DataFluxBackground from '@/components/DataFluxBackground';
 import CircuitBoardBackground from '@/components/CircuitBoardBackground';
 import ArcReactorHero from '@/components/ArcReactorHero';
 import JARVISChatbot from '@/components/JARVISChatbot';
-import JARVISLoader from '@/components/JARVISLoader';
 import OpenToWork from '@/components/OpenToWork';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [revealContent, setRevealContent] = useState(false);
-
-  const handleLoaderComplete = () => {
-    setLoading(false);
-    setTimeout(() => {
-      setRevealContent(true);
-    }, 500);
-  };
-
   return (
     <>
-      {loading && <JARVISLoader onComplete={handleLoaderComplete} />}
-
-      {/* Background Arc Reactor */}
       <ArcReactorHero />
-
-      {/* Holographic content and structural grids fade in around the reactor */}
-      <div
-        className="relative min-h-screen antialiased selection:bg-primary-container/30 selection:text-primary overflow-x-hidden transition-opacity ease-in-out"
-        style={{
-          opacity: revealContent ? 1 : 0,
-          transitionDuration: '1400ms',
-        }}
-      >
+      <div className="relative min-h-screen antialiased selection:bg-primary-container/30 selection:text-primary overflow-x-hidden">
         {/* Background visual components */}
         <DataFluxBackground />
         <CircuitBoardBackground />

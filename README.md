@@ -39,13 +39,9 @@ A fixed-viewport Iron Man Mark I style procedural Arc Reactor that continuously 
 * **Interactive Clicking**: Clicking the center core of the reactor causes it to absorb energy and emit expanding circular shockwave shockwaves.
 * **Scroll-Sync Shrink & Fade**: Shrinks smoothly to 28% size and fades to 10% opacity as the user scrolls, moving out of the way to bleed beautifully in the background behind layout cards.
 
-### 4. 🎛️ Diagnostic HUD Boot Sequence Loader (`JARVISLoader.tsx`)
+### 4. Prerendered portfolio
 
-An authentic system-boot experience upon page loading:
-
-* **0ms – 950ms**: Displays secure diagnostic system logs printing out at high speed.
-* **950ms – 1450ms**: Pauses in complete darkness showing only the background glowing Arc Reactor core warming up.
-* **1450ms – 2850ms**: Smoothly fades in the remaining holographic grid layout, navigation bar, and copy modules over `1400ms`.
+The production build runs `prerender.mjs` after Vite. It writes the React page into `dist/index.html` so readers can follow the project links before JavaScript loads. Run `npm run build` and `npm run preview` to inspect this version.
 
 ---
 

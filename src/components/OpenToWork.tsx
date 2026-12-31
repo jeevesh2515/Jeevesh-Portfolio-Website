@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Briefcase, X, ArrowRight } from 'lucide-react';
 
 /**
@@ -7,19 +7,15 @@ import { Briefcase, X, ArrowRight } from 'lucide-react';
  * Renders fixed below the navigation on every screen width.
  */
 export default function OpenToWork() {
-  const [dismissed, setDismissed] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
+  const [dismissed, setDismissed] = useState(() => {
     try {
-      setDismissed(localStorage.getItem('otw_dismissed') === '1');
+      return typeof window !== 'undefined' && localStorage.getItem('otw_dismissed') === '1';
     } catch {
-      // localStorage unavailable — default to visible
+      return false;
     }
-  }, []);
+  });
 
-  if (!mounted || dismissed) return null;
+  if (dismissed) return null;
 
   const handleDismiss = () => {
     setDismissed(true);
@@ -28,12 +24,6 @@ export default function OpenToWork() {
     } catch {
       // ignore
     }
-  };
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    handleDismiss();
-    document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -53,14 +43,14 @@ export default function OpenToWork() {
           </span>
           <p className="font-terminal text-[11px] sm:text-xs text-on-surface truncate">
             <span className="text-neon-green font-bold">OPEN TO WORK</span>
-            <span className="text-on-surface-variant hidden sm:inline"> · </span>
-            <span className="text-on-surface-variant">AI Engineer · LLM Applications, Agents & Voice AI · Nottingham / London / Remote UK</span>
+            <span className="text-on-surface-variant"> · </span>
+            <span className="text-on-surface-variant">AI Engineer · UK<span className="hidden sm:inline"> · Nottingham / London / Remote</span></span>
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="#contact"
-            onClick={(e) => handleClick(e, '#contact')}
+            onClick={handleDismiss}
             className="hidden sm:inline-flex items-center gap-1 font-label text-[10px] tracking-widest uppercase text-neon-green hover:text-white transition-colors"
           >
             Contact <ArrowRight size={12} />

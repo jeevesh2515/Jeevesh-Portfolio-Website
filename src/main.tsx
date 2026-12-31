@@ -12,7 +12,9 @@ posthog.init(
   },
 )
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+root.removeAttribute('data-prerendered')
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,

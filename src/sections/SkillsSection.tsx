@@ -18,6 +18,7 @@ const CLUSTERS = [
     endProgress: 0.30,
     skills: [
       'LangGraph',
+      'QLoRA fine-tuning',
       'LangChain',
       'AI Agents',
       'Multi-Agent Orchestration',
@@ -107,7 +108,7 @@ const CLUSTERS = [
       'SQL / pgvector',
       'TypeScript',
       'Next.js 16 / React 19',
-      'Pytest (2,100+ Tests)',
+      'Pytest',
       'REST APIs',
       'JWT / 3-Tier RBAC',
     ],
@@ -157,7 +158,6 @@ export default function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeCards, setActiveCards] = useState<Record<string, boolean>>({});
 
   // 1. Calculate Scroll Progress
   useEffect(() => {
@@ -183,21 +183,7 @@ export default function SkillsSection() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sectionRef]);
 
-  // 2. Trigger Active Card States when wires make connection
-  useEffect(() => {
-    const newActive: Record<string, boolean> = {};
-    CLUSTERS.forEach((cluster) => {
-      const startP = cluster.startProgress;
-      const endP = cluster.endProgress;
-      const wireProgress = Math.max(0, Math.min(1, (scrollProgress - startP) / (endP - startP)));
-      if (wireProgress >= 1.0) {
-        newActive[cluster.id] = true;
-      }
-    });
-    setActiveCards(newActive);
-  }, [scrollProgress]);
-
-  // 3. Dynamic Canvas Path Drawing Loop
+  // 2. Dynamic Canvas Path Drawing Loop
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -396,7 +382,7 @@ export default function SkillsSection() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
           {CLUSTERS.map((cluster, i) => {
-            const isConnected = activeCards[cluster.id];
+            const isConnected = scrollProgress >= cluster.endProgress;
             return (
               <div
                 key={cluster.id}

@@ -266,8 +266,8 @@ function drawArcReactor(
     const arcCount = 2 + Math.floor(Math.random() * 2);
     for (let a = 0; a < arcCount; a++) {
       ctx.beginPath();
-      let curX = cx + (Math.random() - 0.5) * baseR * 0.15;
-      let curY = cy + (Math.random() - 0.5) * baseR * 0.15;
+      const curX = cx + (Math.random() - 0.5) * baseR * 0.15;
+      const curY = cy + (Math.random() - 0.5) * baseR * 0.15;
       ctx.moveTo(curX, curY);
       
       const steps = 6;
@@ -324,7 +324,7 @@ export default function NeuralNetworkHologram({ scrollProgress }: Props) {
     }
   };
 
-  const draw = useCallback(() => {
+  const draw = useCallback(function drawFrame() {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -794,7 +794,7 @@ export default function NeuralNetworkHologram({ scrollProgress }: Props) {
       }
     }
 
-    animRef.current = requestAnimationFrame(draw);
+    animRef.current = requestAnimationFrame(drawFrame);
   }, [scrollProgress]);
 
   useEffect(() => {

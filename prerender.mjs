@@ -13,7 +13,7 @@ try {
   if (!html.includes(root)) throw new Error('dist/index.html has no empty #root to fill')
   const app = renderToString(createElement(App))
   if (!app.includes('<h1')) throw new Error('prerendered page has no h1')
-  await writeFile('dist/index.html', html.replace(root, () => `<div id="root">${app}</div>`))
+  await writeFile('dist/index.html', html.replace(root, () => `<div id="root" data-prerendered>${app}</div>`))
 } finally {
   await vite.close()
 }

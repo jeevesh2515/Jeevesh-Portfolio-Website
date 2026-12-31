@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useReveal } from '@/hooks/useReveal';
+import { useEffect, useRef } from 'react';
 import { Github, Linkedin, Sparkles, ArrowRight } from 'lucide-react';
 
 const FLOATING_WORDS = [
@@ -10,14 +9,14 @@ const FLOATING_WORDS = [
   { text: 'PostgreSQL 16 RLS', top: '13%', delay: '1s', duration: '50s', direction: 'right', color: 'text-cyan-float' },
   { text: 'MCP Protocol', top: '34%', delay: '3s', duration: '38s', direction: 'left', color: 'text-cyan-float' },
   { text: 'Groq Llama 3.3', top: '39%', delay: '0s', duration: '42s', direction: 'right', color: 'text-amber-float' },
-  { text: '43.86ms p50 Assembly', top: '54%', delay: '6s', duration: '32s', direction: 'right', color: 'text-green-float' },
-  { text: '963 Tests Passing', top: '48%', delay: '2s', duration: '48s', direction: 'left', color: 'text-cyan-float' },
+  { text: 'QLoRA', top: '54%', delay: '6s', duration: '32s', direction: 'right', color: 'text-green-float' },
+  { text: 'VoxFlow', top: '48%', delay: '2s', duration: '48s', direction: 'left', color: 'text-cyan-float' },
   { text: 'World War B (WASM)', top: '64%', delay: '0s', duration: '55s', direction: 'right', color: 'text-amber-float' },
   { text: '55 Golden Cases', top: '68%', delay: '4s', duration: '36s', direction: 'left', color: 'text-green-float' },
   { text: 'Ragas & LangSmith', top: '78%', delay: '0s', duration: '40s', direction: 'right', color: 'text-cyan-float' },
-  { text: '919 Tests (AML)', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
+  { text: 'ShowMe', top: '82%', delay: '1s', duration: '34s', direction: 'left', color: 'text-green-float' },
   { text: 'FastAPI WebSockets', top: '88%', delay: '7s', duration: '45s', direction: 'right', color: 'text-amber-float' },
-  { text: 'Zero-Invention Grounding', top: '85%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
+  { text: 'Citation Validation', top: '85%', delay: '0s', duration: '30s', direction: 'left', color: 'text-green-float' },
   { text: 'Pre-Push-Verify', top: '92%', delay: '5s', duration: '50s', direction: 'right', color: 'text-green-float' },
   { text: '5-Node LangGraph DAG', top: '15%', delay: '3s', duration: '44s', direction: 'left', color: 'text-amber-float' },
   { text: 'Deterministic MCP Calc', top: '31%', delay: '1s', duration: '39s', direction: 'right', color: 'text-green-float' },
@@ -32,7 +31,7 @@ const FLOATING_WORDS = [
 ];
 
 export default function HeroSection() {
-  const sectionRef = useReveal<HTMLDivElement>();
+  const sectionRef = useRef<HTMLElement>(null);
 
   // Mouse parallax
   useEffect(() => {
@@ -54,12 +53,12 @@ export default function HeroSection() {
 
     container.addEventListener('mousemove', handleMouseMove);
     return () => container.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  }, [sectionRef]);
 
   return (
-    <section ref={sectionRef} id="hero" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-margin-mobile md:px-margin-desktop pt-40 md:pt-44 pb-20 md:pb-24">
+    <section ref={sectionRef} id="hero" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-margin-mobile md:px-margin-desktop pt-32 md:pt-36 pb-20 md:pb-24">
       {/* Floating Text Particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-60 z-[1]">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none hidden md:block opacity-20 z-[1]">
         {FLOATING_WORDS.map((w, i) => (
           <div
             key={i}
@@ -76,10 +75,10 @@ export default function HeroSection() {
       </div>
 
       {/* Core Content */}
-      <div className="relative z-30 text-center flex flex-col items-center parallax-layer w-full max-w-5xl animate-fade-in" data-depth="-0.1">
+      <div className="relative z-30 text-center flex flex-col items-center parallax-layer w-full max-w-5xl" data-depth="-0.1">
 
         {/* Quick Social Badges */}
-        <div className="flex items-center gap-3 mb-4 reveal-up" style={{ transitionDelay: '0.1s' }}>
+        <div className="flex items-center gap-3 mb-4">
           <a
             href="https://github.com/jeevesh2515"
             target="_blank"
@@ -100,18 +99,17 @@ export default function HeroSection() {
 
         {/* Name Header */}
         <h1
-          className="font-display text-[clamp(28px,7.5vw,94px)] tracking-tighter leading-none mb-4 sm:mb-5 reveal-up whitespace-nowrap"
+          className="font-display text-[clamp(28px,7.5vw,94px)] tracking-tighter leading-none mb-4 sm:mb-5 whitespace-nowrap"
           style={{
             color: '#ffffff',
             textShadow: '0 0 30px rgba(0, 212, 255, 0.5), 0 0 60px rgba(0, 212, 255, 0.25), 0 0 100px rgba(0, 212, 255, 0.15), 0 2px 4px rgba(0, 0, 0, 0.8)',
-            transitionDelay: '0.2s',
           }}
         >
           JEEVESH SINGALE
         </h1>
 
         {/* Horizontal decorative line */}
-        <div className="flex items-center gap-3 mb-5 sm:mb-6 reveal-up" style={{ transitionDelay: '0.35s' }}>
+        <div className="flex items-center gap-3 mb-5 sm:mb-6">
           <div className="h-px w-10 md:w-16 bg-gradient-to-r from-transparent to-neon-cyan/40" />
           <div className="w-1.5 h-1.5 rotate-45 border border-neon-cyan/50" />
           <div className="h-px w-20 md:w-32 bg-gradient-to-r from-neon-cyan/40 via-primary/30 to-transparent" />
@@ -121,33 +119,24 @@ export default function HeroSection() {
 
         {/* Updated Title and Positioning */}
         <h2
-          className="font-label text-label-mono md:text-[17px] tracking-[0.2em] uppercase mb-4 sm:mb-5 reveal-up text-[11px] sm:text-sm font-bold"
+          className="font-label text-label-mono md:text-[17px] tracking-[0.2em] uppercase mb-4 sm:mb-5 text-[11px] sm:text-sm font-bold"
           style={{
             color: '#fbbf24',
             textShadow: '0 0 20px rgba(251, 191, 36, 0.35)',
-            transitionDelay: '0.45s',
           }}
         >
-          AI ENGINEER | LLM APPLICATIONS, AGENTS, RAG & VOICE AI
+          AI ENGINEER · VOICE AI, RAG & MODEL EVALUATION
         </h2>
 
-        {/* Value Proposition Description */}
-        <p
-          className="font-body text-sm sm:text-base text-on-surface-variant max-w-3xl mb-8 sm:mb-10 reveal-up leading-relaxed"
-          style={{ transitionDelay: '0.55s' }}
-        >
-          AI Engineer with <span className="text-on-surface font-semibold">3.5 years of Python</span> across machine learning, data engineering, and production software.
-          Built <span className="text-secondary-container font-semibold">three agentic systems with live demos</span>:{' '}
-          a <span className="text-primary font-semibold">guardrailed healthcare RAG agent</span> (55 golden cases, 250+ tests),{' '}
-          a <span className="text-secondary-container font-semibold">real-time voice AI agent</span> with tool calling (963 tests), and{' '}
-          an <span className="text-neon-green font-semibold">AML investigation assistant</span> with human sign-off (43.86ms p50, 919 tests).
-          <span className="block mt-2 text-on-surface-variant/90 text-xs sm:text-sm">
-            MSc Information Systems (Nottingham) · currently @ Risidio (London) · Nottingham, UK (Open to Relocate / Remote).
-          </span>
+        <p className="font-body text-lg sm:text-xl text-on-surface max-w-2xl mb-8 sm:mb-10 leading-relaxed">
+          I build AI tools people can check.{' '}
+          <a className="text-secondary-container underline underline-offset-4" href="#voxflow">VoxFlow</a> verifies callers before sharing order details.{' '}
+          <a className="text-primary underline underline-offset-4" href="#clinical-rag">Clinical RAG</a> cites guidelines.{' '}
+          <a className="text-neon-green underline underline-offset-4" href="#finsentinel">FinSentinel</a> links each draft finding to transaction evidence.
         </p>
 
         {/* Status Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 glass-panel p-4 md:p-5 rounded-xl w-full max-w-4xl reveal-up border-t border-l border-white/10" style={{ transitionDelay: '0.65s' }}>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10 glass-panel p-4 md:p-5 rounded-xl w-full max-w-4xl border-t border-l border-white/10">
           <div className="flex flex-col items-center text-center md:border-r border-glass-border md:pr-2">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Location</span>
             <span className="font-terminal text-primary text-[14px] md:text-[15px]">NOTTINGHAM, UK</span>
@@ -161,47 +150,30 @@ export default function HeroSection() {
           <div className="flex flex-col items-center text-center md:border-r border-glass-border md:pr-2">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Experience</span>
             <span className="font-terminal text-primary text-[14px] md:text-[15px]">3.5 YEARS</span>
-            <span className="font-terminal text-[10px] text-on-surface-variant">PRODUCTION PYTHON</span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">PYTHON</span>
           </div>
           <div className="flex flex-col items-center text-center">
             <span className="font-label text-[10px] text-outline uppercase tracking-wider mb-1">Availability</span>
             <span className="font-terminal text-neon-green text-[14px] md:text-[15px] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" /> OPEN (UK VISA)
+              <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" /> OPEN TO WORK
             </span>
-            <span className="font-terminal text-[10px] text-on-surface-variant">SPONSORSHIP / HYBRID</span>
+            <span className="font-terminal text-[10px] text-on-surface-variant">UK SPONSORSHIP NEEDED</span>
           </div>
         </div>
 
-        {/* Metrics */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-10 reveal-up" style={{ transitionDelay: '0.75s' }}>
-          {[
-            { value: '566ms', label: 'p50 server turn, mock lab, n=5 (VoxFlow)', color: 'border-secondary-container/30 hover:border-secondary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]' },
-            { value: '43.86ms', label: 'p50 Assembly (FinSentinel)', color: 'border-neon-green/30 hover:border-neon-green/60 shadow-[0_0_15px_rgba(57,255,20,0.1)]' },
-            { value: '2,100+', label: 'Automated Tests Passing', color: 'border-primary/30 hover:border-primary/60 shadow-[0_0_15px_rgba(251,191,36,0.1)]' },
-            { value: '55', label: 'Golden eval cases (Clinical RAG)', color: 'border-cyber-purple/30 hover:border-cyber-purple/60 shadow-[0_0_15px_rgba(184,71,255,0.1)]' },
-          ].map((m, i) => (
-            <div key={i} className={`glass-panel px-4 py-2.5 md:px-6 md:py-3 rounded-md flex items-center gap-3 border transition-colors ${m.color}`}>
-              <span className="font-terminal text-primary text-lg sm:text-xl font-bold">{m.value}</span>
-              <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-wider w-24 text-left leading-tight">{m.label}</span>
-            </div>
-          ))}
-        </div>
-
         {/* Hero CTAs */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-12 reveal-up" style={{ transitionDelay: '0.85s' }}>
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 md:mb-12">
           <a
             href="#projects"
-            onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-container via-cyber-purple to-secondary-container text-background font-label text-label-mono tracking-widest uppercase rounded font-bold transition-all hover:shadow-[0_0_30px_rgba(184,71,255,0.6)] hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-background font-label text-label-mono tracking-widest uppercase rounded font-bold transition-all hover:shadow-[0_0_30px_rgba(184,71,255,0.6)] hover:scale-[1.02]"
           >
-            <Sparkles size={16} /> Explore Shipped AI Systems <ArrowRight size={15} />
+            <Sparkles size={16} /> View projects <ArrowRight size={15} />
           </a>
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
             className="inline-flex items-center gap-2 px-6 py-3 border-2 border-primary-container/60 text-primary-container font-label text-label-mono tracking-widest uppercase rounded transition-all hover:bg-primary-container/10 hover:border-primary-container font-semibold"
           >
-            Get in Touch
+            Contact me
           </a>
         </div>
       </div>

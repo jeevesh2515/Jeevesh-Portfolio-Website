@@ -1,39 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-interface GlitchOverlayProps {
-  active: boolean;
-  duration?: number;
-  onComplete?: () => void;
-}
-
-export default function GlitchOverlay({ active, duration = 2200, onComplete }: GlitchOverlayProps) {
+export default function GlitchOverlay() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const animRef = useRef<number>(0);
   const startRef = useRef<number>(0);
-  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
-    if (!active) {
-      setShouldRender(false);
-      return;
-    }
-    setShouldRender(true);
-
-    const timer = setTimeout(() => {
-      setShouldRender(false);
-      onComplete?.();
-    }, duration);
-
-    return () => {
-      clearTimeout(timer);
-      cancelAnimationFrame(animRef.current);
-    };
-  }, [active, duration, onComplete]);
-
-  useEffect(() => {
-    if (!shouldRender) return;
-
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -190,9 +163,7 @@ export default function GlitchOverlay({ active, duration = 2200, onComplete }: G
         container.style.transform = 'translate(0px, 0px)';
       }
     };
-  }, [shouldRender]);
-
-  if (!shouldRender) return null;
+  }, []);
 
   return (
     <div

@@ -1,28 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useReveal } from '@/hooks/useReveal';
 import NeuralNetworkHologram from '@/components/NeuralNetworkHologram';
 import { Github, Linkedin, ExternalLink } from 'lucide-react';
-
-const HIGHLIGHT_TERMS: Record<string, string> = {
-  'AI Engineer': 'text-primary font-bold',
-  '3.5 years of Python': 'text-on-surface font-bold',
-  'stateful agentic workflows': 'text-secondary-container font-semibold',
-  'real-time voice agent': 'text-neon-green font-semibold',
-  'VoxFlow Voice Agent': 'text-secondary-container font-bold',
-  'Clinical Evidence RAG Agent': 'text-primary font-bold',
-  'FinSentinel AML Engine': 'text-neon-green font-bold',
-  'World War B': 'text-amber-float font-bold',
-  'Pre-Push-Verify': 'text-error font-bold',
-  '55 golden cases': 'text-neon-green font-bold',
-  '43.86ms p50': 'text-secondary-container font-bold',
-  '963 backend tests': 'text-secondary-container font-bold',
-  '919 tests': 'text-neon-green font-bold',
-  '250+ automated tests': 'text-primary font-bold',
-  'MSc Information Systems': 'text-primary font-semibold',
-  'Risidio': 'text-neon-green font-semibold',
-  'LangGraph': 'text-secondary-container',
-  'Model Context Protocol (MCP)': 'text-secondary-container',
-};
 
 const SPECIALIZATIONS = [
   { label: 'STATEFUL AGENTS & LANGGRAPH (DAGs)', color: 'border-secondary-container/30 text-secondary-container' },
@@ -31,49 +10,14 @@ const SPECIALIZATIONS = [
   { label: 'SAFETY EVALS & CI GATES (RAGAS)', color: 'border-cyber-purple/30 text-cyber-purple' },
 ];
 
-function HighlightText({ text }: { text: string }) {
-  const parts: { text: string; className?: string }[] = [];
-  let remaining = text;
-
-  while (remaining.length > 0) {
-    let found = false;
-    for (const [term, className] of Object.entries(HIGHLIGHT_TERMS)) {
-      if (remaining.startsWith(term)) {
-        parts.push({ text: term, className });
-        remaining = remaining.slice(term.length);
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      let nextSpecial = remaining.length;
-      for (const term of Object.keys(HIGHLIGHT_TERMS)) {
-        const idx = remaining.indexOf(term);
-        if (idx > 0 && idx < nextSpecial) nextSpecial = idx;
-      }
-      parts.push({ text: remaining.slice(0, nextSpecial) });
-      remaining = remaining.slice(nextSpecial);
-    }
-  }
-
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.className ? <span key={i} className={p.className}>{p.text}</span> : <span key={i}>{p.text}</span>
-      )}
-    </>
-  );
-}
-
 export default function AboutSection() {
   const sectionRef = useReveal<HTMLElement>();
-  const scrollRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   // Scroll progress calculation
   useEffect(() => {
     const handleScroll = () => {
-      const section = scrollRef.current;
+      const section = sectionRef.current;
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
@@ -90,16 +34,11 @@ export default function AboutSection() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [sectionRef]);
 
   return (
     <section
-      ref={(el) => {
-        if (el) {
-          (sectionRef as React.MutableRefObject<HTMLElement | null>).current = el;
-          (scrollRef as React.MutableRefObject<HTMLElement | null>).current = el;
-        }
-      }}
+      ref={sectionRef}
       id="about"
       className="relative py-section-gap"
     >
@@ -139,13 +78,13 @@ export default function AboutSection() {
               </div>
               <div className="font-body text-body-md text-on-surface-variant leading-relaxed space-y-4 relative z-10">
                 <p>
-                  <HighlightText text="AI Engineer with 3.5 years of Python across machine learning, data engineering, and production software, focused on owning Generative AI applications and agents end to end. Built three agentic systems with live demos, including a guardrailed healthcare RAG agent, a real-time voice agent with tool-calling workflow automation, and an AML investigation agent with human sign-off." />
+                  I build AI systems in Python. In <strong className="text-secondary-container">VoxFlow</strong>, I check caller permissions before looking up orders. In my <strong className="text-primary">Clinical Evidence RAG Agent</strong>, I keep calculations separate from language generation so the model never has to do the arithmetic.
                 </p>
                 <p>
-                  <HighlightText text="Experienced with retrieval, evaluation harnesses (Ragas, LangSmith), zero-invention grounding, refusal paths, audit trails, and regression benchmark gates. Creator of flagship architectures: VoxFlow Voice Agent (telephony pipeline with 963 backend tests), Clinical Evidence RAG Agent (55 golden cases, 250+ automated tests, deterministic MCP calculators), FinSentinel AML Engine (43.86ms p50 assembly, 919 tests, PG16 RLS), World War B (3D FPS with Rapier WASM physics), and Pre-Push-Verify (pre-push security firewall)." />
+                  In <strong className="text-neon-green">FinSentinel</strong>, my fine-tuned model passed 279 of 280 synthetic checks. Only four of the first ten drafts passed in the app. I traced all six rejections to a validator that mistook digits in citation IDs for risk scores. I fixed it and added a regression test. The next ten drafts passed.
                 </p>
                 <p>
-                  <HighlightText text="MSc Information Systems and Operations Management (University of Nottingham) and BEng Information Technology (Mumbai University, GPA 9.2/10). Currently AI-First Software Engineer and Data Analyst at Risidio (London). Nottingham, UK based — open to relocate and seeking sponsorship for AI engineering roles across the UK." />
+                  I work at Risidio in London and hold an MSc in Information Systems and Operations Management from the University of Nottingham. I’m based in Nottingham and open to relocation for UK AI engineering roles with sponsorship.
                 </p>
               </div>
 
